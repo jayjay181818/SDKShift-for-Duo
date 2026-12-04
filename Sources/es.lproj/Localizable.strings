@@ -302,3 +302,7 @@
 
 // Continuous adoption chart
 "The line connects recorded days, including days without a scan. The table and exports contain actual scans only." = "La línea conecta los días registrados, incluidos los días sin escaneo. La tabla y las exportaciones contienen solo escaneos reales.";
+
+"Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "Desliza el dedo o sitúa el puntero sobre el gráfico para consultar un día registrado. Las cantidades y porcentajes corresponden al último escaneo del día.";
+
+"%lld apps" = "%lld apps";

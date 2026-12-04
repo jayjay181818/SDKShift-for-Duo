@@ -208,7 +208,7 @@ struct StatisticsScreen: View {
                 }.accessibilityElement(children: .combine)
             }
             if !chartSnapshots.isEmpty {
-                SDKSupportTrendChart(segments: SDKSupportHistory.trend(snapshots, metric: metric))
+                SDKSupportTrendChart(segments: SDKSupportHistory.trend(snapshots, metric: metric), metric: metric)
                     .id("\(range.rawValue)-\(metric.rawValue)")
                 Text("The line connects recorded days, including days without a scan. The table and exports contain actual scans only.")
                     .font(.caption).foregroundStyle(.secondary)
@@ -447,6 +447,7 @@ private func supportLegend(_ group: SDKSupportGroup) -> String {
 
 private struct SDKSupportTrendChart: View {
     let segments: [SDKSupportTrendSegment]
+    let metric: SDKMetric
     @State private var selectedDate: Date?
 
     private var points: [SDKSupportTrendPoint] { segments.flatMap(\.points) }
@@ -457,7 +458,7 @@ private struct SDKSupportTrendChart: View {
     }
     private var inspected: SDKSupportTrendPoint? {
         guard let selectedDate else { return points.last }
-        return points.min { abs($0.day.timeIntervalSince(selectedDate)) < abs($1.day.timeIntervalSince(selectedDate)) }
+        return SDKSupportHistory.nearestPoint(to: selectedDate, in: segments)
     }
     private var domain: ClosedRange<Date> {
         let first = points.first?.day ?? Date()
@@ -494,7 +495,9 @@ private struct SDKSupportTrendChart: View {
                     RuleMark(x: .value(ShiftLanguage.text("Date"), inspected.day))
                         .foregroundStyle(Color.primary.opacity(0.45))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
-
+                    PointMark(x: .value(ShiftLanguage.text("Date"), inspected.day),
+                              y: .value(ShiftLanguage.text("Share"), inspected.older))
+                        .foregroundStyle(Color.primary).symbolSize(60)
                 }
             }
             .chartForegroundStyleScale(domain: SDKSupportGroup.allCases.map { ShiftLanguage.text(supportLegend($0)) },
@@ -510,31 +513,60 @@ private struct SDKSupportTrendChart: View {
             .chartYAxis { AxisMarks(values: [0, 25, 50, 75, 100]) }
             .chartYAxisLabel(ShiftLanguage.text("Share (%)"))
             .chartXSelection(value: $selectedDate)
+            .chartOverlay { proxy in
+                GeometryReader { geometry in
+                    Rectangle().fill(.clear).contentShape(Rectangle())
+                        .gesture(DragGesture(minimumDistance: 0)
+                            .onChanged { inspect($0.location, proxy: proxy, geometry: geometry) }
+                            .onEnded { inspect($0.location, proxy: proxy, geometry: geometry) })
+                        .onContinuousHover { phase in
+                            if case let .active(location) = phase, let frame = proxy.plotFrame {
+                                guard geometry[frame].contains(location) else { return }
+                                inspect(location, proxy: proxy, geometry: geometry)
+                            }
+                        }
+                }
+            }
             .frame(height: 230)
             .accessibilityLabel(Text("SDK 27.1 adoption"))
+            .accessibilityValue(Text(inspected?.snapshot.date.formatted(date: .abbreviated, time: .shortened) ?? ""))
+            .accessibilityAdjustableAction { direction in
+                guard let inspected, let index = points.firstIndex(where: { $0.id == inspected.id }) else { return }
+                switch direction {
+                case .increment: selectedDate = points[min(index + 1, points.count - 1)].day
+                case .decrement: selectedDate = points[max(index - 1, 0)].day
+                @unknown default: break
+                }
+            }
             if let inspected {
-                Text(inspected.snapshot.date, format: .dateTime.month().day().hour().minute())
-                    .font(.caption.weight(.semibold))
-                HStack(spacing: 14) {
-                    percentage(inspected.older, group: .older)
-                    percentage(inspected.ready, group: .ready)
-                    if inspected.unknown > 0 { percentage(inspected.unknown, group: .unknown) }
-                }.font(.caption).accessibilityElement(children: .combine)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(inspected.snapshot.date, format: .dateTime.year().month().day().hour().minute())
+                        .font(.caption.weight(.semibold))
+                    ForEach(inspected.snapshot.supportDistribution(metric: metric)) { bucket in
+                        HStack {
+                            Label(LocalizedStringKey(supportLabel(bucket.group)), systemImage: "circle.fill")
+                                .foregroundStyle(supportColor(bucket.group))
+                            Spacer(minLength: 8)
+                            Text("\(bucket.count) apps").monospacedDigit()
+                            Text(bucket.percentage / 100, format: .percent.precision(.fractionLength(1)))
+                                .monospacedDigit().frame(minWidth: 48, alignment: .trailing)
+                        }.font(.caption).accessibilityElement(children: .combine)
+                    }
+                }
+                .padding(10).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 10))
             }
             Text(LocalizedStringKey(points.count == 1
                  ? "Only one day recorded. More scans will build the trend."
-                 : "Touch the chart to inspect a recorded day."))
+                 : "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan."))
                 .font(.caption2).foregroundStyle(.secondary)
         }.padding(.vertical, 6)
     }
 
-    private func percentage(_ value: Double, group: SDKSupportGroup) -> some View {
-        Label {
-            Text(value / 100, format: .percent.precision(.fractionLength(1)))
-        } icon: {
-            Circle().fill(supportColor(group)).frame(width: 7, height: 7)
-        }.accessibilityLabel(Text(LocalizedStringKey(supportLegend(group))))
-            .accessibilityValue(Text(value / 100, format: .percent.precision(.fractionLength(1))))
+    private func inspect(_ location: CGPoint, proxy: ChartProxy, geometry: GeometryProxy) {
+        guard let frame = proxy.plotFrame else { return }
+        let plot = geometry[frame]
+        let x = min(max(location.x - plot.minX, 0), plot.width)
+        selectedDate = proxy.value(atX: x, as: Date.self)
     }
 
     @ChartContentBuilder private func bands(_ point: SDKSupportTrendPoint, segment: UUID) -> some ChartContent {

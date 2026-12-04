@@ -302,3 +302,7 @@
 
 // Continuous adoption chart
 "The line connects recorded days, including days without a scan. The table and exports contain actual scans only." = "선은 스캔하지 않은 날을 포함하여 기록된 날짜를 연결합니다. 표와 내보내기에는 실제 스캔만 포함됩니다.";
+
+"Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "그래프에서 손가락을 움직이거나 포인터를 올려 기록된 날짜를 확인하세요. 앱 수와 비율은 해당 날짜의 마지막 스캔을 기준으로 합니다.";
+
+"%lld apps" = "앱 %lld개";

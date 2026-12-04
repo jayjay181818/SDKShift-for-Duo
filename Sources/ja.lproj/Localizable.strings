@@ -302,3 +302,7 @@
 
 // Continuous adoption chart
 "The line connects recorded days, including days without a scan. The table and exports contain actual scans only." = "線はスキャンのない日も含めて記録日を結びます。表と書き出しには実際のスキャンのみ含まれます。";
+
+"Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "グラフ上で指をスライドするかポインタを合わせると、記録日を確認できます。件数と割合はその日の最後のスキャンに基づきます。";
+
+"%lld apps" = "%lld個のアプリ";

@@ -302,3 +302,7 @@
 
 // Continuous adoption chart
 "The line connects recorded days, including days without a scan. The table and exports contain actual scans only." = "Đường nối các ngày đã ghi nhận, kể cả những ngày không quét. Bảng và tệp xuất chỉ chứa các lần quét thực tế.";
+
+"Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "Trượt ngón tay hoặc di chuột trên biểu đồ để xem ngày đã ghi nhận. Số lượng và tỷ lệ dựa trên lần quét cuối cùng của ngày đó.";
+
+"%lld apps" = "%lld ứng dụng";
