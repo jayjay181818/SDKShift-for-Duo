@@ -183,6 +183,16 @@ struct SDKSupportTrendSegment: Identifiable {
 }
 
 enum SDKSupportHistory {
+    /// Snap inspection to evidence on the chart, including across unscanned days.
+    /// Equal distances choose the earlier point, independent of input ordering.
+    static func nearestPoint(to date: Date, in segments: [SDKSupportTrendSegment]) -> SDKSupportTrendPoint? {
+        segments.flatMap(\.points).min {
+            let left = abs($0.day.timeIntervalSince(date))
+            let right = abs($1.day.timeIntervalSince(date))
+            return left == right ? $0.day < $1.day : left < right
+        }
+    }
+
     static func changes(_ snapshots: [SDKSnapshot], metric: SDKMetric,
                         since start: Date = .distantPast) -> [SDKThresholdChange] {
         let ordered = snapshots.sorted(by: SDKStatisticsOrdering.snapshotOrder)

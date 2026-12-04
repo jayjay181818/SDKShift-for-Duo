@@ -1,5 +1,6 @@
 [
   "%lld SDK groups",
+  "%lld apps",
   "%lld observed apps",
   "27.1 is the fixed SDK threshold. These groups describe SDK versions, not proof of an app’s display behavior.",
   "27.1+",
@@ -105,6 +106,7 @@
   "Share",
   "Share (%)",
   "Skipped while changes were pending",
+  "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan.",
   "Statistics",
   "Statistics could not be saved. Export this session to keep the latest observation.",
   "Statistics history could not be loaded. The saved file has been preserved.",

@@ -302,3 +302,7 @@
 
 // Continuous adoption chart
 "The line connects recorded days, including days without a scan. The table and exports contain actual scans only." = "折線連接有記錄的日期，包括未掃描的日期。表格和匯出檔案僅包含實際掃描資料。";
+
+"Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "在圖表上滑動手指或懸停游標以查看已記錄的日期。數量和百分比取自當天最後一次掃描。";
+
+"%lld apps" = "%lld 個 App";

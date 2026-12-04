@@ -165,6 +165,15 @@ struct StatisticsChecks {
         check(trend[0].points.map(\.snapshot.id) == [observations[1].id, observations[2].id, observations[3].id], "connecting missing days does not fabricate observations")
         check(trend[0].points[0].snapshot.id == observations[1].id, "daily series uses the last actual scan, not the first scan")
         check(trend[0].points[0].ready == 50 && trend[0].points[0].unknown == 50, "unknown retains a separate share of all observed apps")
+        let points = trend[0].points
+        check(SDKSupportHistory.nearestPoint(to: .distantPast, in: trend)?.id == points.first?.id, "scrubbing clamps to the first observation")
+        check(SDKSupportHistory.nearestPoint(to: .distantFuture, in: trend)?.id == points.last?.id, "scrubbing clamps to the last observation")
+        let midpoint = points[1].day.addingTimeInterval(points[2].day.timeIntervalSince(points[1].day) / 2)
+        check(SDKSupportHistory.nearestPoint(to: midpoint, in: trend)?.id == points[1].id, "a missing day's midpoint selects the earlier actual scan")
+        check(SDKSupportHistory.nearestPoint(to: midpoint.addingTimeInterval(1), in: trend)?.id == points[2].id, "scrubbing snaps across gaps rather than interpolating counts")
+        let inspected = SDKSupportHistory.nearestPoint(to: points[0].day, in: trend)!
+        check(inspected.snapshot.date == observations[1].date && inspected.snapshot.supportDistribution(metric: .build).map(\.count) == [0, 1, 1], "inspection retains the actual scan time and all group counts including unknown")
+        check(SDKSupportHistory.nearestPoint(to: base, in: []) == nil, "empty history has no inspection result")
         check(trend.flatMap(\.points).allSatisfy { abs($0.older + $0.ready + $0.unknown - 100) < 0.000001 }, "filled bands sum to 100 percent")
         check(SDKSupportHistory.trend([daily(0, apps: [])], metric: .current).isEmpty, "an empty inventory is not plotted as 100 percent unknown")
         check(SDKSupportHistory.trend([first], metric: .current).first?.points.count == 1, "one scan remains one point without fabricated history")

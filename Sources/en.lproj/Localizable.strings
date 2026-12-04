@@ -310,3 +310,7 @@
 
 // Continuous adoption chart
 "The line connects recorded days, including days without a scan. The table and exports contain actual scans only." = "The line connects recorded days, including days without a scan. The table and exports contain actual scans only.";
+
+"Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan.";
+
+"%lld apps" = "%lld apps";
