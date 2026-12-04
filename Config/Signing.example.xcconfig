@@ -1,0 +1,4 @@
+// Copy to Config/LocalSigning.xcconfig (ignored), and fill in your own values.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Automatic
