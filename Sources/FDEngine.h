@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
+#import "FDScanControl.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -16,6 +17,10 @@ extern NSErrorDomain const FDErrorDomain;
 @property (nonatomic) NSInteger sdkMajor;
 @property (nonatomic) NSInteger sdkMinor;
 @property (nonatomic) NSInteger sdkPatch;
+/// Optional evidence from a directly readable installed bundle; no additional sandbox grants.
+@property (nonatomic, strong, nullable) NSNumber *buildSDK;
+@property (nonatomic, copy, nullable) NSString *appVersion;
+@property (nonatomic, copy, nullable) NSString *appBuild;
 @property (nonatomic, readonly) BOOL storeSigned;
 @end
 
@@ -26,6 +31,9 @@ extern NSErrorDomain const FDErrorDomain;
 
 /// Grants access to the lsd cache with worse_query, reads and parses every user app.
 - (nullable NSArray<FDAppRecord *> *)loadApps:(NSError **)error;
+/// Background reads use the previously discovered cache path and skip expensive discovery.
+- (nullable NSArray<FDAppRecord *> *)loadAppsWithControl:(nullable FDScanControl *)control
+                                                error:(NSError **)error NS_SWIFT_NAME(loadApps(control:));
 
 /// bundleID -> @[major, minor, patch]. Writes only the SDK fields of those records
 /// (and the store checksum), verifies the result, and returns a human-readable summary.

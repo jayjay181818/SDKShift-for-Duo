@@ -2,16 +2,42 @@ import SwiftUI
 
 @main
 struct SDKShiftApplication: App {
-    @State private var workspace = ShiftWorkspace()
+    @UIApplicationDelegateAdaptor(SDKShiftAppDelegate.self) private var appDelegate
+    @State private var workspace = ShiftWorkspace.shared
+    @State private var background = BackgroundRefreshCoordinator.shared
     @AppStorage("sdkshift.language") private var language = "en"
+    @Environment(\.scenePhase) private var scenePhase
     var body: some Scene {
-        WindowGroup { ShiftHome().environment(workspace).environment(\.locale, Locale(identifier: language)).task { await workspace.scan() } }
+        WindowGroup {
+            ShiftHome().environment(workspace).environment(background).environment(\.locale, Locale(identifier: language))
+                .task {
+                    if scenePhase == .active {
+                        await workspace.appBecameActive()
+                        await background.scheduleIfNeeded()
+                    }
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    if phase == .background {
+                        workspace.appEnteredBackground()
+                        Task { await background.scheduleIfNeeded() }
+                    }
+                    if phase == .active {
+                        Task {
+                            await workspace.appBecameActive()
+                            await background.scheduleIfNeeded()
+                        }
+                    }
+                }
+                .onChange(of: workspace.queue.count) { _, count in
+                    if count == 0 { Task { await workspace.resumeDeferredRefresh() } }
+                }
+        }
     }
 }
 private enum ShiftSection: String, CaseIterable {
-    case library = "Apps", journal = "History", about = "About"
+    case library = "Apps", statistics = "Statistics", journal = "History", about = "About"
     var symbol: String {
-        switch self { case .library: "square.grid.2x2"; case .journal: "clock"; case .about: "info.circle" }
+        switch self { case .library: "square.grid.2x2"; case .statistics: "chart.bar.xaxis"; case .journal: "clock"; case .about: "info.circle" }
     }
 }
 private struct ShiftHome: View {
@@ -24,6 +50,7 @@ private struct ShiftHome: View {
                     Group {
                         switch item {
                         case .library: LibraryScreen()
+                        case .statistics: StatisticsScreen()
                         case .journal: JournalScreen()
                         case .about: AboutScreen()
                         }
@@ -31,7 +58,7 @@ private struct ShiftHome: View {
                     .navigationTitle(Text(LocalizedStringKey(item == .library ? "SDKShift" : item.rawValue)))
                     .toolbar {
                         if workspace.busy { ProgressView() }
-                        else if item == .library {
+                        else if item == .library || item == .statistics {
                             Button("Scan", systemImage: "arrow.clockwise") { Task { await workspace.scan() } }
                         }
                     }
@@ -42,6 +69,14 @@ private struct ShiftHome: View {
             }
         }
         .tint(.teal)
+        #if DEBUG
+        .safeAreaInset(edge: .top) {
+            if StatisticsDemo.enabled {
+                Text("Sample data · Statistics preview").font(.caption.weight(.semibold))
+                    .frame(maxWidth: .infinity).padding(6).background(.orange.opacity(0.15))
+            }
+        }
+        #endif
         .alert("SDKShift", isPresented: Binding(get: { workspace.notice != nil }, set: { if !$0 { workspace.notice = nil } })) {
             Button("OK") { workspace.notice = nil }
         } message: { Text(LocalizedStringKey(workspace.notice ?? "")) }
@@ -124,6 +159,8 @@ private struct LibraryScreen: View {
                 .padding(.horizontal, 14).padding(.vertical, 10)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(.teal.opacity(0.07), in: RoundedRectangle(cornerRadius: 12))
+                NavigationLink { StatisticsScreen() } label: { StatisticsOverview() }
+                    .buttonStyle(.plain)
                 Text("\(modifiedApps.count + otherApps.count) apps · On-device, no icon downloads")
                     .font(.caption).foregroundStyle(.secondary)
                 Button("Set SDK for all apps", systemImage: "square.stack.3d.up") { batchEditing = true }

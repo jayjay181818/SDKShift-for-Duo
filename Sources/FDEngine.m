@@ -1,5 +1,6 @@
 #import "FDEngine.h"
 #import "worse_query.h"
+#import "BuildSDK.h"
 #import <Security/Security.h>
 #include <dlfcn.h>
 #include <mach/mach.h>
@@ -168,7 +169,7 @@ static BOOL storeTables(NSData *store, FDTables *tables, NSMutableString *log) {
     return YES;
 }
 
-static NSArray<FDAppRecord *> *parseApps(NSData *store, NSMutableString *log) {
+static NSArray<FDAppRecord *> *parseAppsControlled(NSData *store, NSMutableString *log, FDScanControl *control) {
     FDTables tables;
     if (!storeTables(store, &tables, log)) return nil;
     const uint8_t *bytes = store.bytes;
@@ -176,6 +177,7 @@ static NSArray<FDAppRecord *> *parseApps(NSData *store, NSMutableString *log) {
     NSMutableArray *apps = [NSMutableArray array];
     NSCountedSet *sizes = [NSCountedSet set];
     for (NSNumber *entry in tables.bundles.allValues) {
+        if (control.cancelled) return nil;
         NSUInteger unit = entry.unsignedIntegerValue;
         uint32_t size = fd_u32(bytes, unit + 4);
         [sizes addObject:@(size)];
@@ -228,6 +230,10 @@ static NSArray<FDAppRecord *> *parseApps(NSData *store, NSMutableString *log) {
     }];
 }
 
+static NSArray<FDAppRecord *> *parseApps(NSData *store, NSMutableString *log) {
+    return parseAppsControlled(store, log, nil);
+}
+
 #pragma mark - CoreServicesStore validation
 
 static BOOL fdStoreOpens(NSString *path, NSError **error) {
@@ -240,17 +246,63 @@ static BOOL fdStoreOpens(NSString *path, NSError **error) {
 
 #pragma mark - File helpers
 
-static NSData *readAll(int fd, NSUInteger maximum) {
+static NSData *readAllControlled(int fd, NSUInteger maximum, FDScanControl *control) {
     NSMutableData *data = [NSMutableData data];
     char buffer[65536];
     off_t offset = 0;
     ssize_t count;
     while ((count = pread(fd, buffer, sizeof(buffer), offset)) > 0) {
+        if (control.cancelled) return nil;
         [data appendBytes:buffer length:(NSUInteger)count];
         offset += count;
         if ((uint64_t)offset > maximum) return nil;
     }
     return count == 0 ? data : nil;
+}
+
+static NSData *readAll(int fd, NSUInteger maximum) { return readAllControlled(fd, maximum, nil); }
+
+// Read only files already accessible to this process. Never request additional
+// sandbox extensions, use LaunchServices' mutable SDK as build evidence, or run code.
+static void readBuildEvidence(FDAppRecord *app) {
+    if (![app.bundleName.lastPathComponent isEqualToString:app.bundleName] ||
+        ![[NSUUID alloc] initWithUUIDString:app.containerUUID]) return;
+    NSString *container = [@"/private/var/containers/Bundle/Application" stringByAppendingPathComponent:app.containerUUID];
+    int containerFD = open(container.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    if (containerFD < 0) return;
+    int bundleFD = openat(containerFD, app.bundleName.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    close(containerFD);
+    if (bundleFD < 0) return;
+    int infoFD = openat(bundleFD, "Info.plist", O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+    NSDictionary *info = nil;
+    if (infoFD >= 0) {
+        struct stat file;
+        NSData *data = fstat(infoFD, &file) == 0 && S_ISREG(file.st_mode) ? readAll(infoFD, 512 * 1024) : nil;
+        id value = data ? [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable format:NULL error:NULL] : nil;
+        if ([value isKindOfClass:NSDictionary.class]) info = value;
+        close(infoFD);
+    }
+    if ([info[@"CFBundleIdentifier"] isEqual:app.bundleID]) {
+        for (NSString *key in @[@"CFBundleShortVersionString", @"CFBundleVersion"]) {
+            id value = info[key];
+            if ([value isKindOfClass:NSString.class] && [value length] <= 256) {
+                if ([key isEqualToString:@"CFBundleVersion"]) app.appBuild = value;
+                else app.appVersion = value;
+            }
+        }
+        id executable = info[@"CFBundleExecutable"];
+        if ([executable isKindOfClass:NSString.class] && [executable length] &&
+            ![executable isEqualToString:@"."] && ![executable isEqualToString:@".."] &&
+            [[executable lastPathComponent] isEqual:executable]) {
+            int fd = openat(bundleFD, [executable fileSystemRepresentation], O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+            if (fd >= 0) {
+                uint32_t sdk = SDKShiftReadBuildSDK(fd);
+                if (sdk) app.buildSDK = @(sdk);
+                close(fd);
+            }
+        }
+    }
+    close(bundleFD);
 }
 
 static BOOL pwriteAll(int fd, const void *bytes, size_t size, off_t offset) {
@@ -410,6 +462,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
     NSMutableString *_log;
     NSString *_storePath;
     NSLock *_lock;
+    FDScanControl *_scanControl;
 }
 
 + (FDEngine *)shared {
@@ -443,6 +496,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
 }
 
 - (FDAccess *)accessDirectory:(NSString *)directory quiet:(BOOL)quiet {
+    if (_scanControl.cancelled) return nil;
     // Do not request a sandbox token for a path known to be absent. Keep trying
     // if lstat fails for another reason: sandbox restrictions may hide metadata.
     struct stat st;
@@ -451,6 +505,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
         return nil;
     }
     int64_t token = worse_query(directory, FDAppGroup, false, true);
+    if (_scanControl.cancelled) { worse_query_release(token); return nil; }
     if (quiet) {
         if (token < 0) token = worse_query(directory, FDAppGroup, true, true);
     } else if (token < 0) {
@@ -461,6 +516,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
         [_log appendFormat:@"  %@ → token %lld\n", directory, token];
     }
     if (token < 0) return nil;
+    if (_scanControl.cancelled) { worse_query_release(token); return nil; }
     int dir = open(directory.fileSystemRepresentation, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
     if (dir < 0) {
         if (!quiet) [_log appendFormat:@"    open dir errno %d\n", errno];
@@ -471,6 +527,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
     NSString *best = nil;
     struct timespec bestTime = {0};
     for (NSString *name in names) {
+        if (_scanControl.cancelled) break;
         if (!isActiveStoreName(name)) continue;
         struct stat st;
         if (fstatat(dir, name.fileSystemRepresentation, &st, AT_SYMLINK_NOFOLLOW) || !S_ISREG(st.st_mode)) continue;
@@ -494,6 +551,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
 }
 
 - (FDAccess *)openStoreAccess:(NSError **)error {
+    if (_scanControl.cancelled) return nil;
     if (FDAppGroup.length == 0) {
         [_log appendString:@"App Group: not found in signed entitlements\n"];
         if (error) *error = fdError(FDLocalizedString(@"No App Group found in this build's signature. Enable the App Groups capability (any group.* identifier) when signing.", nil));
@@ -507,6 +565,16 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
     }
     NSMutableOrderedSet<NSString *> *candidates = [NSMutableOrderedSet orderedSet];
     NSString *saved = [NSUserDefaults.standardUserDefaults stringForKey:kStoreDirKey];
+    if (_scanControl) {
+        // A background refresh must not spend its short budget discovering stores.
+        // The foreground scanner establishes and repairs this cached path.
+        if (saved.length && !_scanControl.cancelled) {
+            FDAccess *access = [self accessDirectory:saved];
+            if (access) return access;
+        }
+        if (error) *error = fdError(@"Background scan needs a recent successful foreground scan.");
+        return nil;
+    }
     if (saved) [candidates addObject:saved];
     for (NSNumber *kind in @[@12, @10]) {
         NSString *path = lsdContainerCaches(kind.unsignedLongLongValue);
@@ -580,14 +648,22 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
         return nil;
     }
     NSData *data = nil;
-    if (!fstat(fd, st) && S_ISREG(st->st_mode)) data = readAll(fd, kMaxStore);
+    if (!fstat(fd, st) && S_ISREG(st->st_mode)) data = readAllControlled(fd, kMaxStore, _scanControl);
     close(fd);
     if (data.length < 0x64 && error) *error = fdError(FDLocalizedString(@"The cache is empty or too large.", nil));
     return data.length >= 0x64 ? data : nil;
 }
 
 - (NSArray<FDAppRecord *> *)loadApps:(NSError **)error {
-    [_lock lock];
+    return [self loadAppsWithControl:nil error:error];
+}
+
+- (NSArray<FDAppRecord *> *)loadAppsWithControl:(FDScanControl *)control error:(NSError **)error {
+    if (control.cancelled) return nil;
+    if (control) {
+        if (![_lock tryLock]) return nil;
+    } else { [_lock lock]; }
+    _scanControl = control;
     @try {
         [_log setString:@""];
         [_log appendFormat:@"iOS %@, %@\n", NSProcessInfo.processInfo.operatingSystemVersionString, FDEngine.deviceModel];
@@ -595,17 +671,23 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
         if (!access) return nil;
         struct stat st = {0};
         NSData *store = [self readStore:access stat:&st error:error];
-        BOOL valid = store && fdStoreOpens(access.storePath, NULL);
+        BOOL valid = store && !control.cancelled && fdStoreOpens(access.storePath, NULL);
         [access close];
-        if (!store) return nil;
+        if (!store || control.cancelled) return nil;
         if (!valid) [_log appendString:@"Warning: CoreServicesStore did not open the live file.\n"];
-        NSArray *apps = parseApps(store, _log);
+        NSArray *apps = parseAppsControlled(store, _log, control);
         if (!apps || apps.count < 3) {
             if (error) *error = fdError(FDLocalizedString(@"The cache format does not match a verified layout. Nothing was changed.", nil));
             return nil;
         }
+        for (FDAppRecord *app in apps) {
+            if (control.cancelled) return nil;
+            readBuildEvidence(app);
+        }
+        if (control.cancelled) return nil;
         return apps;
     } @finally {
+        _scanControl = nil;
         [_lock unlock];
     }
 }
