@@ -1,3 +1,5 @@
+> 本文保留上游 1.0.2 的 SDK 修改操作说明。2.0 新增统计、图表检查、后台采样及导出，最新文档见 [README](../README.md) 和 [Wiki](wiki/Home.md)。
+
 # SDKShift for Duo · 使用教程（简体中文）
 
 本教程介绍如何把项目克隆到本地、编译、签名安装到 iPhone，以及在 App 内的操作流程。配合根目录 `README.zh-CN.md` 一起阅读。

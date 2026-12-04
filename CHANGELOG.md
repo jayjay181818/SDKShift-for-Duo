@@ -1,0 +1,35 @@
+# Changelog
+
+## 2.0.0 — 2026-12-04
+
+First major release of this fork, based on upstream **1.0.2**, commit `b3d22e09bc6f5466af5c79712ff85e267ba11179`. Local 1.2.0/build 5 installations were development builds, not upstream releases. Release build: **6**.
+
+### Added
+
+- Statistics tab and Apps overview, with SDK counts, percentages, distribution tables and app bucket drill-down.
+- Read-only arm64 iOS Mach-O build SDK evidence, app version/build metadata, bounds checking and explicit Unknown values for unavailable evidence. Build SDK, mutable tags and restore records remain separate.
+- Snapshot capture after successful launch, foreground, manual, apply/restore, recovery and background scans. Queued edits defer automatic refresh; failed scans keep the last inventory.
+- Versioned, compact local history with shared inventory states, preserved scan IDs/times/reasons, atomic migration/backups, safe load failure and save retries.
+- Optional hourly background refresh requests with availability, eligibility, saved-scan and attempt history. Bounded cancellation-aware reads use the foreground-discovered path and never apply SDK changes.
+- Fixed 27.1 groups with counts and percentages, current/build measurement switch and 7/30/90-day/all-history ranges.
+- Continuous orange/cyan adoption chart with a separate Unknown band, adaptive date axis and one-point history handling. The latest actual scan per day sets the boundary; connecting gaps adds no observations.
+- Finger scrubbing and pointer hover with a snapped day marker, actual scan timestamp, app counts and percentages for older, 27.1+ and Unknown groups. Inspection remains selected after dragging; VoiceOver can adjust between observations.
+- Per-app 27.1 changelog derived from consecutive scans, including regressions, exact SDK transitions, available app version/build changes, observation intervals and override evidence. Direction filters and filtered CSV export are included.
+- Summary, detailed app, threshold-group and changelog CSV, and aggregate/detailed JSON with UTC/provenance fields and spreadsheet-safe text.
+- Simulator-only synthetic preview fixtures for 1/2/30/90 days and screenshot capture, unavailable on physical devices and Release builds.
+- Regression checks for statistics, storage, migration, exports, background safety, build evidence and graph selection; statistics strings across nine locales.
+
+### Release preparation
+
+- Neutral source signing defaults and bundle-derived background identifier; personal signing overrides, device backups, exports, credentials and build outputs excluded from Git.
+- Unsigned packaging now uses a unique output directory, preserves existing backups, and accompanies the binary with license/provenance and exact tagged-source links.
+- Updated fork links, removed inherited contact-email UI, documented provenance, privacy, build steps, recovery, screenshots and wiki pages; added CI and contribution/security guidance.
+- GitHub PR history records the feature and release changes in this fork only. No upstream PR is required.
+
+### Inherited from 1.0.2
+
+Per-app and bulk custom targets, downgrades, dry runs, original-value recovery, verified external recovery, dynamic signed App Group detection, cache discovery fixes, natural/script-aware sorting, nine languages and the existing icon. These are credited upstream features, not new work in 2.0.
+
+### Limits
+
+SDK versions do not establish display compatibility. Readable build evidence can be incomplete. Background timing is controlled by iOS. Force quitting, expired signing, Low Power Mode or restricted protected files can prevent sampling. No automatic system SDK writes occur on launch or during collection. History begins with recorded scans; past adoption cannot be reconstructed.
