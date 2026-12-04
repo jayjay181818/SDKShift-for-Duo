@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		535441545300000000000007 /* FDScanControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000019 /* FDScanControl.m */; };
+		535441545300000000000005 /* BackgroundSampling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000016 /* BackgroundSampling.swift */; };
+		535441545300000000000006 /* BackgroundRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000017 /* BackgroundRefresh.swift */; };
+		535441545300000000000001 /* SDKStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000011 /* SDKStatistics.swift */; };
+		535441545300000000000002 /* StatisticsInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000012 /* StatisticsInterface.swift */; };
+		535441545300000000000003 /* StatisticsDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000013 /* StatisticsDemo.swift */; };
+		535441545300000000000004 /* BuildSDK.c in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000014 /* BuildSDK.c */; };
 		168E90E5A631CD12558A657F /* ShiftInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88764FB6C11B99D99669581C /* ShiftInterface.swift */; };
 		35BBC77998DD33928594E25B /* FDEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 426C4BC382C343A78808D514 /* FDEngine.m */; };
 		3CC3F99E787629882F5BE620 /* ShiftWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC8322A147648BF364E1B0C /* ShiftWorkspace.swift */; };
@@ -17,6 +24,16 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		535441545300000000000019 /* FDScanControl.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDScanControl.m; sourceTree = "<group>"; };
+		535441545300000000000020 /* FDScanControl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDScanControl.h; sourceTree = "<group>"; };
+		535441545300000000000016 /* BackgroundSampling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSampling.swift; sourceTree = "<group>"; };
+		535441545300000000000017 /* BackgroundRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefresh.swift; sourceTree = "<group>"; };
+		535441545300000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		535441545300000000000011 /* SDKStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKStatistics.swift; sourceTree = "<group>"; };
+		535441545300000000000012 /* StatisticsInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsInterface.swift; sourceTree = "<group>"; };
+		535441545300000000000013 /* StatisticsDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsDemo.swift; sourceTree = "<group>"; };
+		535441545300000000000014 /* BuildSDK.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BuildSDK.c; sourceTree = "<group>"; };
+		535441545300000000000015 /* BuildSDK.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildSDK.h; sourceTree = "<group>"; };
 		0F5D81BB9CD93E93E5342900 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		412ADC920F01D7B7E0E3CC30 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		426C4BC382C343A78808D514 /* FDEngine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDEngine.m; sourceTree = "<group>"; };
@@ -50,6 +67,16 @@
 		C42B2532DBECF7DA9FBAA4DF /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				535441545300000000000019 /* FDScanControl.m */,
+				535441545300000000000020 /* FDScanControl.h */,
+				535441545300000000000016 /* BackgroundSampling.swift */,
+				535441545300000000000017 /* BackgroundRefresh.swift */,
+				535441545300000000000018 /* Info.plist */,
+				535441545300000000000011 /* SDKStatistics.swift */,
+				535441545300000000000012 /* StatisticsInterface.swift */,
+				535441545300000000000013 /* StatisticsDemo.swift */,
+				535441545300000000000014 /* BuildSDK.c */,
+				535441545300000000000015 /* BuildSDK.h */,
 				88764FB6C11B99D99669581C /* ShiftInterface.swift */,
 				412ADC920F01D7B7E0E3CC30 /* Assets.xcassets */,
 				8678CF4A3B892F3BA09E12CF /* Bridge.h */,
@@ -156,6 +183,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				535441545300000000000007 /* FDScanControl.m in Sources */,
+				535441545300000000000005 /* BackgroundSampling.swift in Sources */,
+				535441545300000000000006 /* BackgroundRefresh.swift in Sources */,
+				535441545300000000000001 /* SDKStatistics.swift in Sources */,
+				535441545300000000000002 /* StatisticsInterface.swift in Sources */,
+				535441545300000000000003 /* StatisticsDemo.swift in Sources */,
+				535441545300000000000004 /* BuildSDK.c in Sources */,
 				168E90E5A631CD12558A657F /* ShiftInterface.swift in Sources */,
 				35BBC77998DD33928594E25B /* FDEngine.m in Sources */,
 				5970F609D6BE520186DB39DE /* CacheGateway.swift in Sources */,
@@ -260,6 +294,7 @@
 				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
 				INFOPLIST_KEY_CFBundleDevelopmentRegion = en;
 				INFOPLIST_KEY_CFBundleDisplayName = SDKShift;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
@@ -293,6 +328,7 @@
 				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
 				INFOPLIST_KEY_CFBundleDevelopmentRegion = en;
 				INFOPLIST_KEY_CFBundleDisplayName = SDKShift;
 				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;

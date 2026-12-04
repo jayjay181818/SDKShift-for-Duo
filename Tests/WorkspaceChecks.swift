@@ -5,14 +5,30 @@ actor CacheGateway {
     static let shared = CacheGateway()
     private var apps: [AppEntry] = []
     private var fail = false
-    func configure(_ values: [AppEntry], fail: Bool = false) { apps = values; self.fail = fail }
-    func inventory() throws -> [AppEntry] { apps }
+    private var inventoryFails = false
+    private var expireBackground = false
+    private(set) var scans = 0
+    func configure(_ values: [AppEntry], fail: Bool = false, inventoryFails: Bool = false, expireBackground: Bool = false) {
+        apps = values; self.fail = fail; self.inventoryFails = inventoryFails; self.expireBackground = expireBackground
+    }
+    func backgroundInventory(cancellation: BackgroundScanCancellation) throws -> [AppEntry] {
+        guard !cancellation.isCancelled else { throw CancellationError() }
+        let values = try inventory()
+        if expireBackground { cancellation.cancel() }
+        return values
+    }
+    func inventory() throws -> [AppEntry] {
+        scans += 1
+        if inventoryFails { throw NSError(domain: "ScanTest", code: 2) }
+        return apps
+    }
     func execute(_ requests: [ChangeRequest], preview: Bool) throws -> String {
         if fail { throw NSError(domain: "Test", code: 1) }
         if !preview {
             apps = apps.map { app in
                 guard let change = requests.first(where: { $0.id == app.id }) else { return app }
-                return AppEntry(id: app.id, title: app.title, version: change.target)
+                return AppEntry(id: app.id, title: app.title, version: change.target,
+                                buildSDK: app.buildSDK, appVersion: app.appVersion, appBuild: app.appBuild)
             }
         }
         return "mock report"
@@ -24,6 +40,14 @@ extension ReleaseTag {
 }
 @main struct WorkspaceChecks {
     @MainActor static func main() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("sdkshift-workspace-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        func makeWorkspace(defaults: UserDefaults, defaultSDK: ReleaseTag,
+                           statisticsURL: URL? = nil) -> ShiftWorkspace {
+            ShiftWorkspace(defaults: defaults, defaultSDK: defaultSDK,
+                           statisticsURL: statisticsURL ?? directory.appendingPathComponent(UUID().uuidString + ".json"))
+        }
         for (major, minor, patch) in [(27, 1, 0), (27, 2, 1), (28, 0, 0), (28, 3, 2)] {
             let actual = ReleaseTag.fromSystemVersion(OperatingSystemVersion(majorVersion: major, minorVersion: minor, patchVersion: patch))
             assert(actual == ReleaseTag(major: major, minor: minor, patch: patch))
@@ -64,10 +88,10 @@ extension ReleaseTag {
         defaults.set(try JSONEncoder().encode(["a": original]), forKey: "originals")
         defaults.set(["a"], forKey: "forced")
         let systemDefault = ReleaseTag(major: 28, minor: 3, patch: 2)
-        let systemModel = ShiftWorkspace(defaults: defaults, defaultSDK: systemDefault)
+        let systemModel = makeWorkspace(defaults: defaults, defaultSDK: systemDefault)
         systemModel.enqueue(AppEntry(id: "system-test", title: "System default", version: prior))
         assert(systemModel.queue.first?.target == systemDefault)
-        let model = ShiftWorkspace(defaults: defaults, defaultSDK: .fixtureDestination)
+        let model = makeWorkspace(defaults: defaults, defaultSDK: .fixtureDestination)
         let a = AppEntry(id: "a", title: "A", version: prior)
         let b = AppEntry(id: "b", title: "B", version: .fixtureDestination)
         assert(model.recovery(for: a)?.original == original)
@@ -94,7 +118,7 @@ extension ReleaseTag {
         await model.execute(preview: false)
         let second = model.inventory.first(where: { $0.id == "a" })!
         assert(second.version == .fixtureDestination && model.recovery(for: second)?.original == original)
-        let reloaded = ShiftWorkspace(defaults: defaults, defaultSDK: .fixtureDestination)
+        let reloaded = makeWorkspace(defaults: defaults, defaultSDK: .fixtureDestination)
         assert(reloaded.recovery(for: second)?.original == original)
         let drift = AppEntry(id: "a", title: "A", version: prior)
         assert(reloaded.recovery(for: drift) == nil)
@@ -111,7 +135,7 @@ extension ReleaseTag {
         let verifiedSuite = "SDKShift.verified." + UUID().uuidString
         let verifiedDefaults = UserDefaults(suiteName: verifiedSuite)!
         defer { verifiedDefaults.removePersistentDomain(forName: verifiedSuite) }
-        let verifiedModel = ShiftWorkspace(defaults: verifiedDefaults, defaultSDK: .fixtureDestination)
+        let verifiedModel = makeWorkspace(defaults: verifiedDefaults, defaultSDK: .fixtureDestination)
         let external = AppEntry(id: "external.example", title: "External test app", version: prior)
         let knownBefore = ReleaseTag(major: 18, minor: 1, patch: 0)
         assert(!verifiedModel.enqueueVerifiedRecovery(external, verifiedSDK: prior))
@@ -129,7 +153,7 @@ extension ReleaseTag {
         await verifiedModel.execute(preview: false)
         let recovered = verifiedModel.inventory.first(where: { $0.id == external.id })!
         assert(recovered.version == knownBefore && verifiedModel.archive.recovery[external.id] == nil)
-        let reopened = ShiftWorkspace(defaults: verifiedDefaults, defaultSDK: .fixtureDestination)
+        let reopened = makeWorkspace(defaults: verifiedDefaults, defaultSDK: .fixtureDestination)
         assert(reopened.recovery(for: recovered) == nil, "Verified recovery must not offer a bogus undo")
         reopened.enqueue(recovered, target: custom)
         await CacheGateway.shared.configure([recovered])
@@ -148,7 +172,7 @@ extension ReleaseTag {
         let bulkSuite = "SDKShift.bulk." + UUID().uuidString
         let bulkDefaults = UserDefaults(suiteName: bulkSuite)!
         defer { bulkDefaults.removePersistentDomain(forName: bulkSuite) }
-        let bulk = ShiftWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination)
+        let bulk = makeWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination)
         let bulkTarget = ReleaseTag.fixtureDestination
         let older = AppEntry(id: "bulk.old", title: "Older", version: original)
         let matching = AppEntry(id: "bulk.same", title: "Same", version: bulkTarget)
@@ -175,6 +199,111 @@ extension ReleaseTag {
         bulk.inventory = []
         assert(!bulk.enqueueAll(target: bulkTarget))
         print("PASS: bulk selection, busy/invalid/empty guards, queue replacement, same-version skip, preview isolation, mixed upgrades/downgrades, original recovery preservation")
+        let statisticsURL = directory.appendingPathComponent("lifecycle.json")
+        let lifecycle = makeWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination, statisticsURL: statisticsURL)
+        let built = AppEntry(id: "build.example", title: "Build evidence", version: original,
+                             buildSDK: original, appVersion: "2.0", appBuild: "25")
+        await CacheGateway.shared.configure([built, matching])
+        let scansBefore = await CacheGateway.shared.scans
+        await lifecycle.appBecameActive()
+        await lifecycle.appBecameActive()
+        let scansAfterLaunch = await CacheGateway.shared.scans
+        assert(scansAfterLaunch == scansBefore + 1, "Duplicate initial activation must coalesce")
+        assert(lifecycle.statistics.snapshots.count == 1 && lifecycle.statistics.snapshots.last?.reason == .launch)
+        lifecycle.enqueue(built)
+        lifecycle.appEnteredBackground()
+        await lifecycle.appBecameActive()
+        assert(lifecycle.queue.count == 1 && lifecycle.refreshDeferred && lifecycle.statistics.snapshots.count == 1)
+        lifecycle.requests.removeAll()
+        await lifecycle.resumeDeferredRefresh()
+        assert(!lifecycle.refreshDeferred && lifecycle.statistics.snapshots.last?.reason == .foreground)
+        lifecycle.appEnteredBackground(); lifecycle.busy = true
+        await lifecycle.appBecameActive()
+        assert(lifecycle.refreshDeferred)
+        lifecycle.busy = false
+        await lifecycle.resumeDeferredRefresh()
+        let priorSnapshots = lifecycle.statistics.snapshots.count
+        await CacheGateway.shared.configure([], inventoryFails: true)
+        await lifecycle.scan()
+        assert(lifecycle.inventory.count == 2 && lifecycle.statistics.snapshots.count == priorSnapshots,
+               "Failed scans retain inventory and never fabricate an observation")
+        lifecycle.busy = true; lifecycle.appEnteredBackground()
+        await lifecycle.appBecameActive()
+        lifecycle.busy = false
+        await lifecycle.resumeDeferredRefresh()
+        assert(!lifecycle.refreshDeferred, "Failed deferred refresh must not create an endless retry loop")
+        await CacheGateway.shared.configure([built, matching])
+        lifecycle.enqueue(built)
+        await lifecycle.execute(preview: true)
+        assert(lifecycle.statistics.snapshots.count == priorSnapshots, "Preview must not record a write snapshot")
+        await lifecycle.execute(preview: false)
+        let written = lifecycle.statistics.snapshots.last!.apps.first(where: { $0.id == built.id })!
+        assert(written.currentSDK == .fixtureDestination && written.buildSDK == original)
+        assert(written.recordedOriginal == original && written.isOverridden && written.appVersion == "2.0")
+        assert(lifecycle.statistics.snapshots.last!.reason == .applied)
+        lifecycle.enqueue(lifecycle.inventory.first(where: { $0.id == built.id })!, restoring: true)
+        await lifecycle.execute(preview: false)
+        let restored = lifecycle.statistics.snapshots.last!.apps.first(where: { $0.id == built.id })!
+        assert(restored.currentSDK == original && restored.buildSDK == original && !restored.isOverridden)
+        assert(lifecycle.statistics.snapshots.last!.reason == .restored)
+        let storedCount = lifecycle.statistics.snapshots.count
+        let lifecycleReloaded = makeWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination, statisticsURL: statisticsURL)
+        await lifecycleReloaded.appBecameActive()
+        assert(lifecycleReloaded.statistics.snapshots.count == storedCount + 1)
+        print("PASS: lifecycle coalescing, queued/busy refresh deferral, failed scans, separate build evidence, preview isolation, apply/restore snapshots, history reload")
 
+        let blocker = directory.appendingPathComponent("temporarily-unwritable")
+        try Data("own test blocker".utf8).write(to: blocker)
+        let retryURL = blocker.appendingPathComponent("history.json")
+        let retry = makeWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination, statisticsURL: retryURL)
+        await CacheGateway.shared.configure([built])
+        await retry.scan()
+        assert(retry.statistics.snapshots.count == 1 && retry.statisticsIssue != nil)
+        try FileManager.default.removeItem(at: blocker)
+        await retry.scan()
+        assert(retry.statistics.snapshots.count == 2 && retry.statisticsIssue == nil,
+               "A later successful save must also persist unsaved observations from this session")
+        let retried = try await SDKStatisticsStore(url: retryURL).load()
+        assert(retried.snapshots.count == 2)
+        print("PASS: history write failures retain session observations and retry them without loss")
+
+        let sampling = makeWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination)
+        let recoveryBeforeSampling = bulkDefaults.data(forKey: "sdkshift.workspace.v2")
+        await CacheGateway.shared.configure([built, matching])
+        sampling.enqueue(built)
+        var result = await sampling.collectInBackground(cancellation: BackgroundScanCancellation())
+        assert(result == .skipped && sampling.queue.count == 1 && sampling.statistics.snapshots.isEmpty)
+        sampling.requests.removeAll()
+        sampling.busy = true
+        result = await sampling.collectInBackground(cancellation: BackgroundScanCancellation())
+        assert(result == .skipped && sampling.busy)
+        sampling.busy = false
+        let stopped = BackgroundScanCancellation(); stopped.cancel()
+        result = await sampling.collectInBackground(cancellation: stopped)
+        assert(result == .expired && sampling.statistics.snapshots.isEmpty)
+        result = await sampling.collectInBackground(cancellation: BackgroundScanCancellation())
+        assert(result == .success && sampling.statistics.snapshots.last?.reason == .background)
+        assert(sampling.statistics.snapshots.last?.apps.count == 2 && sampling.notice == nil && !sampling.busy)
+        assert(bulkDefaults.data(forKey: "sdkshift.workspace.v2") == recoveryBeforeSampling,
+               "Background reads must not write recovery intent or activity entries")
+        let captured = sampling.statistics.snapshots.count
+        await CacheGateway.shared.configure([], inventoryFails: true)
+        result = await sampling.collectInBackground(cancellation: BackgroundScanCancellation())
+        assert(result == .failed && sampling.inventory.count == 2 && sampling.statistics.snapshots.count == captured && sampling.notice == nil)
+        await CacheGateway.shared.configure([matching], expireBackground: true)
+        result = await sampling.collectInBackground(cancellation: BackgroundScanCancellation())
+        assert(result == .expired && sampling.inventory.count == 2 && sampling.statistics.snapshots.count == captured)
+        print("PASS: background queue/busy isolation, cancellation, persistent captures, failed/expired read preservation, no SDK/recovery writes or alerts")
+        let deferredInBackground = makeWorkspace(defaults: bulkDefaults, defaultSDK: .fixtureDestination)
+        deferredInBackground.busy = true
+        await deferredInBackground.appBecameActive()
+        deferredInBackground.appEnteredBackground()
+        deferredInBackground.busy = false
+        let scansBeforeDeferral = await CacheGateway.shared.scans
+        await deferredInBackground.resumeDeferredRefresh()
+        let scansAfterDeferral = await CacheGateway.shared.scans
+        assert(scansBeforeDeferral == scansAfterDeferral && deferredInBackground.refreshDeferred,
+               "Background completion must never start an unbounded foreground discovery scan")
+        print("PASS: deferred foreground refresh stays suspended while the app is in the background")
     }
 }

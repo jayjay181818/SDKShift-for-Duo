@@ -28,6 +28,14 @@ struct AppEntry: Identifiable {
     let id: String
     let title: String
     let version: ReleaseTag
+    let buildSDK: ReleaseTag?
+    let appVersion: String?
+    let appBuild: String?
+    init(id: String, title: String, version: ReleaseTag, buildSDK: ReleaseTag? = nil,
+         appVersion: String? = nil, appBuild: String? = nil) {
+        self.id = id; self.title = title; self.version = version
+        self.buildSDK = buildSDK; self.appVersion = appVersion; self.appBuild = appBuild
+    }
 }
 struct RestorePoint: Codable {
     let original: ReleaseTag
@@ -60,6 +68,7 @@ struct WorkspaceArchive: Codable {
 
 @MainActor @Observable
 final class ShiftWorkspace {
+    static let shared = ShiftWorkspace()
     let defaultSDK: ReleaseTag
     var inventory: [AppEntry] = []
     var requests: [String: ChangeRequest] = [:]
@@ -67,12 +76,23 @@ final class ShiftWorkspace {
     var notice: String?
     var report = "No checks have run yet."
     var archive = WorkspaceArchive()
+    private(set) var statistics = SDKStatisticsArchive()
+    private(set) var statisticsIssue: String?
+    private(set) var refreshDeferred = false
+    private let statisticsStore: SDKStatisticsStore
+    private var statisticsLoaded = false
+    private var unsavedStatistics: [SDKSnapshot] = []
+    private var activated = false
+    private var wasBackgrounded = false
+    private var foregroundActive = false
     private let storage: UserDefaults
     private let archiveKey = "sdkshift.workspace.v2"
     var queue: [ChangeRequest] { requests.values.sorted { $0.app.title.localizedStandardCompare($1.app.title) == .orderedAscending } }
-    init(defaults: UserDefaults = .standard, defaultSDK: ReleaseTag = .destination) {
+    init(defaults: UserDefaults = .standard, defaultSDK: ReleaseTag = .destination,
+         statisticsURL: URL = SDKStatisticsStore.defaultURL) {
         self.defaultSDK = defaultSDK
         storage = defaults
+        statisticsStore = SDKStatisticsStore(url: statisticsURL)
         if let data = storage.data(forKey: archiveKey), let saved = try? JSONDecoder().decode(WorkspaceArchive.self, from: data) {
             archive = saved
         } else {
@@ -125,24 +145,129 @@ final class ShiftWorkspace {
         requests[app.id] = ChangeRequest(app: app, target: verifiedSDK, kind: .verifiedRecovery)
         return true
     }
-    func scan() async {
-        guard !busy else { return }
+    /// One cold-launch scan, then one scan per return from the background.
+    /// Inactive transitions (share sheets, alerts) do not produce extra observations.
+    func appBecameActive() async {
+        foregroundActive = true
+        let first = !activated
+        guard first || wasBackgrounded else { return }
+        activated = true
+        wasBackgrounded = false
+        #if DEBUG
+        if StatisticsDemo.enabled {
+            statistics = StatisticsDemo.archive()
+            inventory = statistics.snapshots.last?.apps.map {
+                AppEntry(id: $0.id, title: $0.title, version: $0.currentSDK, buildSDK: $0.buildSDK,
+                         appVersion: $0.appVersion, appBuild: $0.appBuild)
+            } ?? []
+            return
+        }
+        #endif
+        await loadStatistics()
+        await scan(reason: first ? .launch : .foreground)
+    }
+    func appEnteredBackground() { wasBackgrounded = true; foregroundActive = false }
+    func resumeDeferredRefresh() async {
+        guard foregroundActive, refreshDeferred, !busy, requests.isEmpty else { return }
+        await scan(reason: .foreground)
+    }
+    private func loadStatistics() async {
+        guard !statisticsLoaded else { return }
+        statisticsLoaded = true
+        do { statistics = try await statisticsStore.load(); statisticsIssue = nil }
+        catch { statisticsIssue = "Statistics history could not be loaded. The saved file has been preserved." }
+    }
+    @discardableResult private func captureStatistics(reason: SDKScanReason, cancellation: BackgroundScanCancellation? = nil) async -> Bool {
+        await loadStatistics()
+        guard cancellation?.isCancelled != true else { return false }
+        let apps = inventory.map { app in
+            SDKAppObservation(id: app.id, title: app.title, currentSDK: app.version,
+                              buildSDK: app.buildSDK, appVersion: app.appVersion, appBuild: app.appBuild,
+                              recordedOriginal: archive.recovery[app.id]?.original,
+                              isOverridden: recovery(for: app) != nil)
+        }
+        let snapshot = SDKSnapshot(reason: reason, apps: apps)
+        unsavedStatistics.append(snapshot)
+        var persisted = statistics
+        persisted.snapshots.removeAll { saved in unsavedStatistics.contains { $0.id == saved.id } }
+        do {
+            while let pending = unsavedStatistics.first {
+                persisted = try await statisticsStore.append(pending, cancelled: { cancellation?.isCancelled ?? false })
+                unsavedStatistics.removeFirst()
+            }
+            statistics = persisted
+            statisticsIssue = nil
+            return true
+        }
+        catch {
+            if error is CancellationError {
+                unsavedStatistics.removeAll { $0.id == snapshot.id }
+                persisted.snapshots.append(contentsOf: unsavedStatistics)
+                statistics = persisted
+                return false
+            }
+            // Keep this successful observation visible even when persistence fails.
+            // The store refuses to overwrite corrupt or unsupported history.
+            persisted.snapshots.append(contentsOf: unsavedStatistics)
+            statistics = persisted
+            statisticsIssue = "Statistics could not be saved. Export this session to keep the latest observation."
+            return false
+        }
+    }
+    /// Collect statistics only. Never applies SDK changes or invalidates a queued batch.
+    func collectInBackground(cancellation: BackgroundScanCancellation) async -> BackgroundScanOutcome {
+        #if DEBUG
+        if StatisticsDemo.enabled { return .skipped }
+        #endif
+        guard !cancellation.isCancelled else { return .expired }
+        guard !busy, requests.isEmpty else { return .skipped }
         busy = true
-        defer { busy = false }
+        defer { finishOperation() }
+        do {
+            let current = try await CacheGateway.shared.backgroundInventory(cancellation: cancellation)
+            guard !cancellation.isCancelled else { return .expired }
+            inventory = current
+            let saved = await captureStatistics(reason: .background, cancellation: cancellation)
+            if cancellation.isCancelled { return .expired }
+            return saved ? .success : .storageFailed
+        } catch {
+            return cancellation.isCancelled ? .expired : .failed
+        }
+    }
+    private func finishOperation() {
+        busy = false
+        if foregroundActive, refreshDeferred, requests.isEmpty { Task { await resumeDeferredRefresh() } }
+    }
+    func scan(reason: SDKScanReason = .manual) async {
+        #if DEBUG
+        if StatisticsDemo.enabled { return }
+        #endif
+        let automatic = reason == .launch || reason == .foreground
+        if automatic && (busy || !requests.isEmpty) { refreshDeferred = true; return }
+        guard !busy else { return }
+        // Consume a deferred trigger once; a failed scan must not retry forever.
+        refreshDeferred = false
+        busy = true
+        defer { finishOperation() }
         do {
             inventory = try await CacheGateway.shared.inventory()
             // Invalidate queued snapshots after every scan; require deliberate reselection.
             requests.removeAll()
+            refreshDeferred = false
             report = await CacheGateway.shared.log()
+            await captureStatistics(reason: reason)
         } catch { notice = error.localizedDescription; report = await CacheGateway.shared.log() }
     }
     func execute(preview: Bool) async {
+        #if DEBUG
+        if StatisticsDemo.enabled { return }
+        #endif
         guard !busy, !queue.isEmpty else { return }
         let batch = queue
         let previousRecovery = archive.recovery
         notice = nil
         busy = true
-        defer { busy = false }
+        defer { finishOperation() }
         do {
             // Durable recovery intent precedes writing. Retain it even if the operation fails.
             if !preview {
@@ -166,8 +291,9 @@ final class ShiftWorkspace {
                 requests.removeAll()
                 do {
                     inventory = try await CacheGateway.shared.inventory()
+                    refreshDeferred = false
+                    await captureStatistics(reason: batch.allSatisfy { $0.restoring || $0.verifiedRecovery } ? .restored : .applied)
                 } catch {
-                    inventory = []
                     report += "\nApp list refresh failed: " + error.localizedDescription
                     notice = "Write succeeded, but refreshing the app list failed. Restart and scan again."
                 }
@@ -182,6 +308,9 @@ final class ShiftWorkspace {
                 for change in batch where current.contains(where: { $0.id == change.id && $0.version == change.app.version }) {
                     archive.recovery[change.id] = previousRecovery[change.id]
                 }
+                save()
+                inventory = current
+                await captureStatistics(reason: .operationRecovery)
             }
             report = error.localizedDescription + "\n" + (await CacheGateway.shared.log())
             record("Operation incomplete", report)

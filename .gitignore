@@ -6,3 +6,27 @@ xcuserdata/
 *.ipa
 *.mobileprovision
 *.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.der
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.xcresult/
+.build/
+.swiftpm/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+Config/LocalSigning.xcconfig
+*local-signing*.xcconfig
+*.log
+# Device backups, diagnostics and statistics exports stay outside source control.
+private/
+exports/
+diagnostics/
+backups/

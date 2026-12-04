@@ -7,7 +7,9 @@ targets:
   SDKShift:
     type: application
     platform: iOS
-    sources: [Sources]
+    sources:
+      - path: Sources
+        excludes: [Info.plist]
     attributes:
       SystemCapabilities:
         com.apple.ApplicationGroups.iOS:
@@ -19,6 +21,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         REGISTER_APP_GROUPS: YES
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Sources/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: SDKShift
         INFOPLIST_KEY_CFBundleDevelopmentRegion: en
         LOCALIZATION_PREFERS_STRING_CATALOGS: NO

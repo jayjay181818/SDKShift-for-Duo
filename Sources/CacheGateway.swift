@@ -5,11 +5,24 @@ import Foundation
 actor CacheGateway {
     static let shared = CacheGateway()
     func inventory() throws -> [AppEntry] {
-        try FDEngine.shared.loadApps().filter {
+        entries(try FDEngine.shared.loadApps())
+    }
+    func backgroundInventory(cancellation: BackgroundScanCancellation) throws -> [AppEntry] {
+        guard !cancellation.isCancelled else { throw CancellationError() }
+        let control = FDScanControl(timeout: 22, cancellation: { cancellation.isCancelled })
+        let records = try FDEngine.shared.loadApps(control: control)
+        guard !cancellation.isCancelled else { throw CancellationError() }
+        return entries(records)
+    }
+    private func entries(_ records: [FDAppRecord]) -> [AppEntry] {
+        records.filter {
             !($0.signer.isEmpty && $0.bundleID.hasPrefix("com.apple."))
-        }.map {
-            AppEntry(id: $0.bundleID, title: $0.name,
-                     version: ReleaseTag(major: $0.sdkMajor, minor: $0.sdkMinor, patch: $0.sdkPatch))
+        }.map { record in
+            let packed = record.buildSDK?.uint32Value
+            let buildSDK = packed.map { ReleaseTag(major: Int($0 >> 16), minor: Int(($0 >> 8) & 255), patch: Int($0 & 255)) }
+            return AppEntry(id: record.bundleID, title: record.name,
+                            version: ReleaseTag(major: record.sdkMajor, minor: record.sdkMinor, patch: record.sdkPatch),
+                            buildSDK: buildSDK, appVersion: record.appVersion, appBuild: record.appBuild)
         }
     }
     func execute(_ requests: [ChangeRequest], preview: Bool) throws -> String {

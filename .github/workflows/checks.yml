@@ -1,0 +1,19 @@
+name: Checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Standalone regression checks
+        run: ./Tests/run-checks.sh
+      - name: Unsigned simulator build
+        run: >-
+          xcodebuild -project SDKShift.xcodeproj -scheme SDKShift
+          -configuration Debug -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath build/ci-simulator CODE_SIGNING_ALLOWED=NO build
