@@ -231,6 +231,8 @@
 "SDK %@ · %lld" = "SDK %@ · %lld";
 "SDK at least" = "Từ SDK này trở lên";
 "SDK distribution" = "Phân bố SDK";
+"Include SDKShift overrides in changelog" = "Hiện các lần ghi đè của SDKShift trong nhật ký thay đổi";
+"When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified." = "Khi tắt, các lần vượt qua ngưỡng theo cả hai chiều sẽ bị ẩn nếu một trong hai lần quét ghi nhận SDKShift đã ghi đè. Không thể xác định một cách đáng tin cậy các thay đổi do công cụ khác thực hiện.";
 "SDK overview" = "Tổng quan SDK";
 "SDKShift applied changes" = "Thay đổi do SDKShift áp dụng";
 "SDKShift restored values" = "Giá trị do SDKShift khôi phục";

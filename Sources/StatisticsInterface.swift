@@ -12,17 +12,17 @@ struct StatisticsOverview: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Label("SDK overview", systemImage: "chart.bar.xaxis").font(.headline)
+                Label("Build SDKs", systemImage: "chart.bar.xaxis").font(.headline)
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(.secondary)
             }
             if let snapshot = workspace.statistics.snapshots.last {
-                let buckets = snapshot.distribution(metric: .current, grouping: .minor)
+                let buckets = snapshot.distribution(metric: .build, grouping: .minor)
                 ViewThatFits(in: .horizontal) {
                     HStack(spacing: 18) { counts(snapshot, buckets: buckets) }
                     VStack(alignment: .leading, spacing: 4) { counts(snapshot, buckets: buckets) }
                 }
-                let ready = snapshot.supportDistribution(metric: .current).first { $0.group == .ready }
+                let ready = snapshot.supportDistribution(metric: .build).first { $0.group == .ready }
                 HStack {
                     Text("SDK 27.1 and newer").foregroundStyle(.secondary)
                     Spacer()
@@ -62,7 +62,7 @@ private enum StatisticsRange: Int, CaseIterable {
 struct StatisticsScreen: View {
     @Environment(ShiftWorkspace.self) private var workspace
     @Environment(BackgroundRefreshCoordinator.self) private var background
-    @State private var metric = SDKMetric.current
+    @State private var metric = SDKMetric.build
     @State private var grouping = SDKGrouping.minor
     @State private var range = StatisticsRange.month
     @State private var threshold = "27.1.0"
@@ -72,8 +72,12 @@ struct StatisticsScreen: View {
     @State private var preparingExport = false
     @State private var exportType = UTType.commaSeparatedText
     @State private var exportName = "SDKShift-summary"
-    @State private var thresholdChanges: [SDKThresholdChange] = []
-    @State private var loadingChangelog = false
+    @AppStorage("statistics.includeSDKShiftOverrides") private var includeOverrides = false
+    @State private var changelog: (key: String, changes: [SDKThresholdChange])?
+
+    private var changelogKey: String {
+        "\(latest?.id.uuidString ?? "")-\(workspace.statistics.snapshots.count)-\(range.rawValue)-\(metric.rawValue)-\(includeOverrides)"
+    }
 
     private var latest: SDKSnapshot? { workspace.statistics.snapshots.last }
     private var snapshots: [SDKSnapshot] {
@@ -136,7 +140,7 @@ struct StatisticsScreen: View {
             }
         }
         .navigationTitle("Statistics")
-        .task(id: "\(latest?.id.uuidString ?? "")-\(workspace.statistics.snapshots.count)-\(range.rawValue)-\(metric.rawValue)") {
+        .task(id: changelogKey) {
             await prepareChangelog()
         }
         .fileExporter(isPresented: $exporting, document: document, contentType: exportType, defaultFilename: exportName) { result in
@@ -190,6 +194,11 @@ struct StatisticsScreen: View {
                  ? "Current tags include SDKShift overrides and changes made by other tools."
                  : "Build SDKs are read from accessible executable headers. Unreadable or unsupported bundles remain Unknown."))
                 .font(.caption).foregroundStyle(.secondary)
+            if metric == .current {
+                Toggle("Include SDKShift overrides in changelog", isOn: $includeOverrides)
+                Text("When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
             ForEach(snapshot.supportDistribution(metric: metric)) { bucket in
                 NavigationLink {
                     StatisticsAppsScreen(apps: snapshot.apps(in: bucket.group, metric: metric), title: ShiftLanguage.text(supportLabel(bucket.group)))
@@ -213,12 +222,15 @@ struct StatisticsScreen: View {
                 Text("The line connects recorded days, including days without a scan. The table and exports contain actual scans only.")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            NavigationLink {
-                SDKThresholdChangelogScreen(changes: thresholdChanges, metric: metric)
-            } label: {
-                LabeledContent("SDK 27.1 changelog", value: thresholdChanges.count.formatted())
-            }.disabled(loadingChangelog)
-            if loadingChangelog { ProgressView() }
+            if let changelog, changelog.key == changelogKey {
+                NavigationLink {
+                    SDKThresholdChangelogScreen(changes: changelog.changes, metric: metric)
+                } label: {
+                    LabeledContent("SDK 27.1 changelog", value: changelog.changes.count.formatted())
+                }
+            } else {
+                ProgressView("SDK 27.1 changelog")
+            }
             Text("See which apps reached 27.1 or dropped below it, including changes between the first and last scans.")
                 .font(.caption).foregroundStyle(.secondary)
         }
@@ -229,19 +241,18 @@ struct StatisticsScreen: View {
         let selectedMetric = metric
         let start = range == .all ? Date.distantPast
             : Calendar.current.date(byAdding: .day, value: -range.rawValue, to: Date()) ?? .distantPast
-        thresholdChanges = []
-        loadingChangelog = true
+        let key = changelogKey
+        let include = includeOverrides
         let computation = Task.detached(priority: .userInitiated) {
-            SDKSupportHistory.changes(records, metric: selectedMetric, since: start)
+            SDKSupportHistory.changes(records, metric: selectedMetric, since: start, includeOverrides: include)
         }
         let result = await withTaskCancellationHandler {
             await computation.value
         } onCancel: {
             computation.cancel()
         }
-        guard !Task.isCancelled else { return }
-        thresholdChanges = result
-        loadingChangelog = false
+        guard !Task.isCancelled, key == changelogKey else { return }
+        changelog = (key, result)
     }
     private func overview(_ snapshot: SDKSnapshot) -> some View {
         Section("Latest observation") {

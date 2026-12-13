@@ -200,6 +200,8 @@
 "SDK %@ · %lld" = "SDK %@ · %lld";
 "SDK at least" = "至少为此 SDK";
 "SDK distribution" = "SDK 分布";
+"Include SDKShift overrides in changelog" = "在更改日志中包含 SDKShift 覆盖记录";
+"When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified." = "关闭后，如果前后任一次扫描记录了 SDKShift 的覆盖操作，就会隐藏该次跨越阈值的变化。无法可靠识别其他工具所做的更改。";
 "SDK overview" = "SDK 概览";
 "SDKShift applied changes" = "SDKShift 已应用的更改";
 "SDKShift restored values" = "SDKShift 已恢复的值";
