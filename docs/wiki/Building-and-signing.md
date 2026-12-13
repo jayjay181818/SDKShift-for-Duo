@@ -16,6 +16,10 @@ Register/enable the App Groups capability for your signing profile. The default 
 
 For an in-place update keep the same bundle ID, team and compatible App Group. Export/back up recovery data first. Uninstalling may remove the app's originals and history. Renew expired development signing without uninstalling. Free provisioning commonly lasts seven days and has active-app quotas; signing tools may occupy one of those slots.
 
+Paid Apple Developer Program development profiles normally last up to one year. Rebuild with the paid membership and inspect both the profile and signing certificate expiration dates; an existing free profile does not extend automatically. Internal TestFlight builds have a separate 90-day lifetime, and SDKShift's private API/exploit dependency makes acceptance through Apple's distribution service uncertain.
+
+Before changing signing teams, verify the application identifier prefix and App Group as well as the bundle ID. Back up the complete app container, including preferences and the raw statistics history. The statistics CSV/JSON exports are reports, not a complete recovery backup or a supported import format. Verify saved payloads after an in-place update, without launching unless explicitly requested.
+
 ## Unsigned package
 
 ```sh

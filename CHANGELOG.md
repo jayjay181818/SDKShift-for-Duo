@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.1 — 2026-12-13
+
+Maintenance release; build **7**. App behavior and the history format are unchanged from 2.0.0.
+
+- Add a repeatable publication check for neutral signing defaults, local artifacts, common credentials, personal home paths and contact emails. Matches are reported without exposing their values.
+- Document paid development signing, TestFlight's separate 90-day build lifetime, and data-preserving updates.
+- Re-audit current release sources and unsigned packaging. Historical fork commits still contain non-secret signing identifiers; inherited authorship remains intact. Current-tree checks do not erase Git history or make a public GitHub account anonymous.
+
 ## 2.0.0 — 2026-12-04
 
 First major release of this fork, based on upstream **1.0.2**, commit `b3d22e09bc6f5466af5c79712ff85e267ba11179`. Local 1.2.0/build 5 installations were development builds, not upstream releases. Release build: **6**.
