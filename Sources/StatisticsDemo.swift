@@ -21,7 +21,8 @@ enum StatisticsDemo {
             let apps = (0..<378).map { index in
                 let ready = index < min(320, 200 + progress) && !(index == 40 && progress > days / 2)
                 let original = ReleaseTag(major: ready ? 27 : 26, minor: ready ? 1 : 2, patch: 0)
-                let overridden = index == 376
+                // Apply and later restore one synthetic tag without changing its build SDK.
+                let overridden = index == 376 && progress >= days / 3 && progress < max(days / 3 + 1, days * 2 / 3)
                 return SDKAppObservation(id: "example.preview.app\(index)", title: "Sample App \(index + 1)",
                                          currentSDK: overridden ? ReleaseTag(major: 27, minor: 2, patch: 0) : original,
                                          buildSDK: index == 377 ? nil : original, appVersion: "1.\(progress / 7)",

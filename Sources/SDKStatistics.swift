@@ -194,7 +194,7 @@ enum SDKSupportHistory {
     }
 
     static func changes(_ snapshots: [SDKSnapshot], metric: SDKMetric,
-                        since start: Date = .distantPast) -> [SDKThresholdChange] {
+                        since start: Date = .distantPast, includeOverrides: Bool = false) -> [SDKThresholdChange] {
         let ordered = snapshots.sorted(by: SDKStatisticsOrdering.snapshotOrder)
         guard ordered.count > 1 else { return [] }
         var result: [SDKThresholdChange] = []
@@ -209,9 +209,10 @@ enum SDKSupportHistory {
                 let wasReady = oldSDK >= SDKSnapshot.supportCutoff
                 let isReady = newSDK >= SDKSnapshot.supportCutoff
                 guard wasReady != isReady else { continue }
-                result.append(SDKThresholdChange(snapshotID: current.id, previousDate: previous.date,
+                let change = SDKThresholdChange(snapshotID: current.id, previousDate: previous.date,
                     date: current.date, reason: current.reason, metric: metric, before: old, after: app,
-                    previousSDK: oldSDK, sdk: newSDK, direction: isReady ? .reached : .dropped))
+                    previousSDK: oldSDK, sdk: newSDK, direction: isReady ? .reached : .dropped)
+                if includeOverrides || !change.hasOverrideEvidence { result.append(change) }
             }
         }
         return result.sorted {

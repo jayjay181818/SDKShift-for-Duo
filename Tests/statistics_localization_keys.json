@@ -96,6 +96,8 @@
   "SDK at least",
   "SDK distribution",
   "SDK group",
+  "Include SDKShift overrides in changelog",
+  "When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified.",
   "SDK overview",
   "SDKShift applied changes",
   "SDKShift restored values",

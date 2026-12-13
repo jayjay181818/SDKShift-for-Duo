@@ -231,6 +231,8 @@
 "SDK %@ · %lld" = "SDK %@ · %lld";
 "SDK at least" = "이 SDK 이상";
 "SDK distribution" = "SDK 분포";
+"Include SDKShift overrides in changelog" = "변경 기록에 SDKShift 덮어쓰기 포함";
+"When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified." = "끄면 두 스캔 중 하나에 SDKShift 덮어쓰기 기록이 있을 때 기준값을 넘나드는 변경을 숨깁니다. 다른 도구로 변경한 경우는 정확히 식별하기 어렵습니다.";
 "SDK overview" = "SDK 개요";
 "SDKShift applied changes" = "SDKShift 적용 변경 사항";
 "SDKShift restored values" = "SDKShift 복원 값";

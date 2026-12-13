@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Default Statistics to Build SDKs and use executable header evidence in the Apps overview. Current tags remain selectable.
+- Hide recorded SDKShift overrides by default in the Current tags changelog. The saved setting also controls the count and changelog CSV. Raw history is unchanged.
+
 ## 2.0.1 — 2026-12-13
 
 Maintenance release; build **7**. App behavior and the history format are unchanged from 2.0.0.

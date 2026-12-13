@@ -1,6 +1,6 @@
 # Statistics, adoption history and exports
 
-The Statistics page measures the apps returned by the supported scanner, not a guaranteed complete installed-app inventory. Switch between **Current tags** (mutable and including overrides) and **Build SDKs** (accessible executable header evidence). Unreadable or unsupported build evidence is **Unknown**; an old restore value is not substituted for it. Neither metric proves display compatibility or optimisation.
+The Statistics page measures the apps returned by the supported scanner, not a guaranteed complete installed-app inventory. Statistics defaults to **Build SDKs**. The Apps overview always uses this measure, based on accessible executable headers. Select **Current tags** in Statistics to inspect mutable tags, including overrides. Unreadable or unsupported build evidence is **Unknown**; an old restore value is not substituted for it. Neither metric proves display compatibility or optimisation.
 
 ## Inspect the adoption chart
 
@@ -16,6 +16,10 @@ The chart uses each day's last actual scan. Unscanned days connect visually with
 
 Open **SDK 27.1 changelog** to see apps reaching the threshold and later dropping below it. Consecutive scans are compared, so intermediate changes remain visible even when period endpoints match. A scan just before the selected period can supply its baseline.
 
+With **Current tags** selected, turn on **Include SDKShift overrides in changelog** beside the measurement controls to show all crossings. This setting starts off and is saved between sessions. When off, a crossing is hidden if either observation for that app matches a recorded SDKShift override. Changes by other tools cannot be reliably attributed. Manual scans and unrelated updates during an apply or restore still count. Build SDK crossings are always included.
+
+The setting affects the changelog count, list and changelog CSV only. Charts, stored scans and raw exports retain all observations.
+
 Each entry retains SDK transitions, available app version/build metadata, the interval between observations, and the scan reason. Current-tag events show matching SDKShift restore markers where present. These markers do not establish who changed a tag. Newly observed/reappearing apps and Unknown-to-known evidence are not inferred threshold crossings. Times are observation times, not exact update times.
 
 ![Native sample app changelog](../screenshots/threshold-changelog.png)
@@ -30,6 +34,6 @@ Protective limits are 64 MiB, 50,000 scans and one million app entries across di
 - 27.1 groups CSV exports aggregate fixed-threshold history.
 - App details CSV contains app names, identifiers and evidence.
 - JSON defaults to aggregates; app identities require opting in.
-- Changelog CSV follows the selected metric, period and direction filter and includes app identities.
+- Changelog CSV follows the selected metric, period, override setting and direction filter and includes app identities.
 
 Exports use UTC timestamps and provenance/coverage fields; spreadsheet text is escaped. Review detailed exports before sharing. No statistics are uploaded automatically.

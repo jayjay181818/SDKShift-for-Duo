@@ -231,6 +231,8 @@
 "SDK %@ · %lld" = "SDK %@ · %lld";
 "SDK at least" = "至少為此 SDK";
 "SDK distribution" = "SDK 分佈";
+"Include SDKShift overrides in changelog" = "在變更記錄中包含 SDKShift 覆寫記錄";
+"When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified." = "關閉後，若前後任一次掃描記錄了 SDKShift 的覆寫操作，就會隱藏該次跨越門檻的變化。無法可靠辨識其他工具所做的變更。";
 "SDK overview" = "SDK 概覽";
 "SDKShift applied changes" = "SDKShift 已套用的變更";
 "SDKShift restored values" = "SDKShift 已還原的值";

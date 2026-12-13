@@ -132,7 +132,12 @@ struct StatisticsChecks {
             app("missing", current: "28.0.0", build: "28.0.0")
         ])
         let history = [third, first, second]
-        let current = SDKSupportHistory.changes(history, metric: .current)
+        let visible = SDKSupportHistory.changes(history, metric: .current)
+        check(visible.count == 3 && visible.filter { $0.reason == .applied }.count == 2,
+              "only the overridden app is hidden on an apply scan")
+        check(visible.first?.reason == .manual && visible.first?.after.id == "updated",
+              "a manual scan still records ordinary SDK changes")
+        let current = SDKSupportHistory.changes(history, metric: .current, includeOverrides: true)
         check(current.count == 4, "consecutive scans retain three upward crossings and an intermediate regression")
         check(current.first?.direction == .dropped, "changelog is newest first and includes downward crossings")
         check(!current.contains { ["new", "missing"].contains($0.after.id) }, "new and reappearing apps are not inferred crossings")
@@ -144,6 +149,32 @@ struct StatisticsChecks {
         check(build.last?.before.appVersion == "1" && build.last?.after.appVersion == "2", "app version metadata accompanies the crossing")
         check(SDKSupportHistory.changes(history, metric: .build, since: second.date).count == 2, "an observation before the chosen range provides its first crossing baseline")
         check(SDKSupportHistory.changes(history, metric: .build, since: third.date).count == 1, "range filtering applies to detection date")
+        let marked = app("marked", current: "28.0.0", build: "28.0.0", overridden: true)
+        let later = snapshot(1_700_010_000, [marked], reason: .background)
+        let restored = snapshot(1_700_011_000, [
+            app("marked", current: "26.0.0", build: "28.0.0")
+        ], reason: .restored)
+        let scans = [
+            snapshot(1_700_008_000, [app("marked", current: "26.0.0", build: "26.0.0")]),
+            snapshot(1_700_009_000, [app("marked", current: "28.0.0", build: "26.0.0", overridden: true)], reason: .background),
+            later, restored
+        ]
+        let raw = SDKStatisticsExport.observationsCSV(scans)
+        let hidden = SDKSupportHistory.changes(scans, metric: .current)
+        let shown = SDKSupportHistory.changes(scans, metric: .current, includeOverrides: true)
+        check(hidden.isEmpty && shown.map(\.reason) == [.restored, .background],
+              "either adjacent marker hides a crossing regardless of scan reason")
+        let ranged = SDKSupportHistory.changes(scans, metric: .current, since: restored.date, includeOverrides: true)
+        check(ranged.map(\.snapshotID) == [restored.id] && ranged.first?.previousDate == later.date,
+              "restoration retains its pre-range background baseline")
+        check(SDKSupportHistory.changes(scans, metric: .current, since: restored.date).isEmpty,
+              "the baseline marker still filters a restoration")
+        check(SDKSupportHistory.changes(scans, metric: .build).map(\.snapshotID) == [later.id],
+              "a build crossing survives matching overrides on both scans")
+        check(!String(decoding: SDKStatisticsExport.thresholdChangesCSV(hidden), as: UTF8.self).contains("marked")
+              && String(decoding: SDKStatisticsExport.thresholdChangesCSV(shown), as: UTF8.self).contains("marked")
+              && raw == SDKStatisticsExport.observationsCSV(scans), "only changelog export follows override inclusion")
+
         let sameTime = snapshot(first.date.timeIntervalSince1970, [app("updated", current: "28.0.0")])
         check(SDKSupportHistory.changes([first, sameTime], metric: .current).isEmpty, "equal timestamps cannot establish crossing order")
 

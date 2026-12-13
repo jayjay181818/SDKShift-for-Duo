@@ -231,6 +231,8 @@
 "SDK %@ · %lld" = "SDK %@ · %lld";
 "SDK at least" = "次の SDK 以上";
 "SDK distribution" = "SDK の分布";
+"Include SDKShift overrides in changelog" = "SDKShift による上書きを変更履歴に含める";
+"When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified." = "オフにすると、前後いずれかのスキャンに SDKShift による上書きの記録がある場合、しきい値をまたぐ変更を非表示にします。他のツールによる変更は確実には識別できません。";
 "SDK overview" = "SDK の概要";
 "SDKShift applied changes" = "SDKShift が適用した変更";
 "SDKShift restored values" = "SDKShift が復元した値";

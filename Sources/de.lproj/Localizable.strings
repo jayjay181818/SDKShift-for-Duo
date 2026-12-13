@@ -231,6 +231,8 @@
 "SDK %@ · %lld" = "SDK %@ · %lld";
 "SDK at least" = "Mindestens dieses SDK";
 "SDK distribution" = "SDK-Verteilung";
+"Include SDKShift overrides in changelog" = "SDKShift-Änderungen im Änderungsprotokoll anzeigen";
+"When off, crossings with a recorded SDKShift override in either scan are hidden. Changes by other tools can’t be reliably identified." = "Wenn deaktiviert, werden Schwellenübertritte ausgeblendet, wenn einer der beiden Scans eine SDKShift-Überschreibung verzeichnet. Änderungen durch andere Tools lassen sich nicht zuverlässig erkennen.";
 "SDK overview" = "SDK-Übersicht";
 "SDKShift applied changes" = "Von SDKShift angewendete Änderungen";
 "SDKShift restored values" = "Von SDKShift wiederhergestellte Werte";
