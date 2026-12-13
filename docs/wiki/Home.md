@@ -1,6 +1,6 @@
 # SDKShift for Duo wiki
 
-SDKShift modifies mutable LaunchServices SDK tags and records scanner-observed SDK history locally. Version **2.0.0** starts from upstream 1.0.2.
+SDKShift modifies mutable LaunchServices SDK tags and records scanner-observed SDK history locally. Version **2.1.0** builds on upstream 1.0.2, with build-SDK adoption defaults, override-event filtering, verified backups and per-app backup-file recovery.
 
 - [Usage and recovery](Usage-and-recovery.md)
 - [Statistics and exports](Statistics-and-exports.md)

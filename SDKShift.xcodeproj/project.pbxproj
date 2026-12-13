@@ -12,8 +12,11 @@
 		46D4150C715F3BA34DD12A51 /* BackgroundRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8DEC38A3800F7DDFA5E71D /* BackgroundRefresh.swift */; };
 		4762A91EDA878C4B0D19FB93 /* StatisticsDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BACE4C8A8D18AB53FB8D984E /* StatisticsDemo.swift */; };
 		54BE5F570A012A04E48052ED /* FDScanControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 87B606DFF43C450CDB0DC524 /* FDScanControl.m */; };
+		60C2239BC62F737D3BC08E14 /* FDStoreParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 003414A9C63CA30E49B1FE8B /* FDStoreParser.m */; };
 		60FFAA4C812305DB96546B4B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = E979F3E947990F6E41DF0510 /* Localizable.strings */; };
 		61153D57EFB4348DBD2B9C7F /* worse_query.m in Sources */ = {isa = PBXBuildFile; fileRef = A5700B1EE333CC6EE6D6E410 /* worse_query.m */; };
+		6BCD7E8CCEDE030E9CF3E45C /* FDBackupStore.m in Sources */ = {isa = PBXBuildFile; fileRef = D14B0501C9A5D94BC3CA8B80 /* FDBackupStore.m */; };
+		6D2C2F89BDA9459C65426E89 /* FDBackedUpWrite.m in Sources */ = {isa = PBXBuildFile; fileRef = FEB0EA1ACB2CE34D35F28ECB /* FDBackedUpWrite.m */; };
 		7521F77D329F8049616BE92C /* BackgroundSampling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65ADA11B0379D48D3CFA5E45 /* BackgroundSampling.swift */; };
 		8FC3EC58B4E9E3CE09725360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E879BC09F04420DBD71A4E96 /* Assets.xcassets */; };
 		AD26042B0032526CA88FCA4F /* ShiftInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 389F9EF013D15B54D2A123AF /* ShiftInterface.swift */; };
@@ -24,6 +27,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		003414A9C63CA30E49B1FE8B /* FDStoreParser.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDStoreParser.m; sourceTree = "<group>"; };
 		048834DA4F199A503462C728 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		21EC038A8965442DCC2E080A /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2C03197A1CB3E4091C12CAA5 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -32,7 +36,9 @@
 		563C8282AEC6C156525BC035 /* SDKStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKStatistics.swift; sourceTree = "<group>"; };
 		61E87D58EFD606D4D26A0EFE /* SDKShift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SDKShift.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65ADA11B0379D48D3CFA5E45 /* BackgroundSampling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSampling.swift; sourceTree = "<group>"; };
+		6CF8BE72A7E40915B36F73C2 /* FDBackupStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDBackupStore.h; sourceTree = "<group>"; };
 		7B1D0DFA3DD45B77C371A7A6 /* StatisticsInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsInterface.swift; sourceTree = "<group>"; };
+		7B2E39B736E097293EA5BF08 /* FDBackedUpWrite.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDBackedUpWrite.h; sourceTree = "<group>"; };
 		7C5449AA4D7894C9FCFD8DF0 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		8540794CE0BB783628177038 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		876FF6481C813E0AB8C16CE5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -49,9 +55,12 @@
 		B226416799DB6AECB537AB32 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B381DD9B37FA2A32CC6A3A99 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		BACE4C8A8D18AB53FB8D984E /* StatisticsDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsDemo.swift; sourceTree = "<group>"; };
+		D14B0501C9A5D94BC3CA8B80 /* FDBackupStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDBackupStore.m; sourceTree = "<group>"; };
 		DF41F58C956AE185CF8AD9DA /* FDScanControl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDScanControl.h; sourceTree = "<group>"; };
+		E78FCEEB4D0DB0CCB9843BB0 /* FDStoreParser.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDStoreParser.h; sourceTree = "<group>"; };
 		E879BC09F04420DBD71A4E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		F72646C6E383CBD1FC99FD63 /* ShiftWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftWorkspace.swift; sourceTree = "<group>"; };
+		FEB0EA1ACB2CE34D35F28ECB /* FDBackedUpWrite.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDBackedUpWrite.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -65,10 +74,16 @@
 				A3523A510C33E86C5C340776 /* BuildSDK.c */,
 				479D14D51D7DFBF3B7BE4060 /* BuildSDK.h */,
 				9B121264B620680C46AD11FC /* CacheGateway.swift */,
+				7B2E39B736E097293EA5BF08 /* FDBackedUpWrite.h */,
+				FEB0EA1ACB2CE34D35F28ECB /* FDBackedUpWrite.m */,
+				6CF8BE72A7E40915B36F73C2 /* FDBackupStore.h */,
+				D14B0501C9A5D94BC3CA8B80 /* FDBackupStore.m */,
 				897DAC856CED711D9A335423 /* FDEngine.h */,
 				8A5BE3B0F8041C02982C1EAB /* FDEngine.m */,
 				DF41F58C956AE185CF8AD9DA /* FDScanControl.h */,
 				87B606DFF43C450CDB0DC524 /* FDScanControl.m */,
+				E78FCEEB4D0DB0CCB9843BB0 /* FDStoreParser.h */,
+				003414A9C63CA30E49B1FE8B /* FDStoreParser.m */,
 				563C8282AEC6C156525BC035 /* SDKStatistics.swift */,
 				389F9EF013D15B54D2A123AF /* ShiftInterface.swift */,
 				F72646C6E383CBD1FC99FD63 /* ShiftWorkspace.swift */,
@@ -186,8 +201,11 @@
 				7521F77D329F8049616BE92C /* BackgroundSampling.swift in Sources */,
 				E63ED043824F9BFC7A3EEBB6 /* BuildSDK.c in Sources */,
 				355AE1389D7E2E8832C49859 /* CacheGateway.swift in Sources */,
+				6D2C2F89BDA9459C65426E89 /* FDBackedUpWrite.m in Sources */,
+				6BCD7E8CCEDE030E9CF3E45C /* FDBackupStore.m in Sources */,
 				D614027F146750A22E8F2CC2 /* FDEngine.m in Sources */,
 				54BE5F570A012A04E48052ED /* FDScanControl.m in Sources */,
+				60C2239BC62F737D3BC08E14 /* FDStoreParser.m in Sources */,
 				FEA7373856C2768A5CD4D988 /* SDKStatistics.swift in Sources */,
 				AD26042B0032526CA88FCA4F /* ShiftInterface.swift in Sources */,
 				D11FA55DAB7B8BAF91A195F6 /* ShiftWorkspace.swift in Sources */,
@@ -227,7 +245,7 @@
 				CODE_SIGN_ENTITLEMENTS = SDKShift.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -243,7 +261,7 @@
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
-				MARKETING_VERSION = 2.0.1;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;
@@ -261,7 +279,7 @@
 				CODE_SIGN_ENTITLEMENTS = SDKShift.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Sources/Info.plist;
@@ -277,7 +295,7 @@
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
-				MARKETING_VERSION = 2.0.1;
+				MARKETING_VERSION = 2.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;

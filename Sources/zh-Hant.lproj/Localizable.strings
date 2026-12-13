@@ -308,3 +308,10 @@
 "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "在圖表上滑動手指或懸停游標以查看已記錄的日期。數量和百分比取自當天最後一次掃描。";
 
 "%lld apps" = "%lld 個 App";
+
+"Read SDK from backup file" = "從備份檔案讀取 SDK";
+"Reading backup…" = "正在讀取備份…";
+"Selected backup" = "所選備份";
+"Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply." = "僅讀取所選 App 的 SDK。請確認檔案早於該 App 的變更；加入佇列、檢查並套用前，不會寫入任何變更。";
+"The selected backup could not be read or does not contain a supported SDK record for this app." = "無法讀取所選備份，或其中不包含此 App 的受支援 SDK 記錄。";
+"Could not create and verify a backup. The system database was not written." = "無法建立並驗證備份。未寫入系統資料庫。";

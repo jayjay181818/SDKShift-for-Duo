@@ -308,3 +308,10 @@
 "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "Trượt ngón tay hoặc di chuột trên biểu đồ để xem ngày đã ghi nhận. Số lượng và tỷ lệ dựa trên lần quét cuối cùng của ngày đó.";
 
 "%lld apps" = "%lld ứng dụng";
+
+"Read SDK from backup file" = "Đọc SDK từ tệp sao lưu";
+"Reading backup…" = "Đang đọc bản sao lưu…";
+"Selected backup" = "Bản sao lưu đã chọn";
+"Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply." = "Chỉ đọc SDK của ứng dụng đã chọn. Hãy xác nhận tệp có trước thay đổi của ứng dụng; không ghi gì cho đến khi bạn thêm vào hàng đợi, kiểm tra và áp dụng.";
+"The selected backup could not be read or does not contain a supported SDK record for this app." = "Không thể đọc bản sao lưu đã chọn hoặc tệp không chứa bản ghi SDK được hỗ trợ cho ứng dụng này.";
+"Could not create and verify a backup. The system database was not written." = "Không thể tạo và xác minh bản sao lưu. Cơ sở dữ liệu hệ thống chưa bị ghi thay đổi.";

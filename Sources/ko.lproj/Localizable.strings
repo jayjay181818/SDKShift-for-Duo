@@ -308,3 +308,10 @@
 "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "그래프에서 손가락을 움직이거나 포인터를 올려 기록된 날짜를 확인하세요. 앱 수와 비율은 해당 날짜의 마지막 스캔을 기준으로 합니다.";
 
 "%lld apps" = "앱 %lld개";
+
+"Read SDK from backup file" = "백업 파일에서 SDK 읽기";
+"Reading backup…" = "백업 읽는 중…";
+"Selected backup" = "선택한 백업";
+"Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply." = "선택한 앱의 SDK만 읽습니다. 파일이 해당 앱을 변경하기 전의 것인지 확인하세요. 대기열에 추가하고 검사한 후 적용하기 전에는 기록하지 않습니다.";
+"The selected backup could not be read or does not contain a supported SDK record for this app." = "선택한 백업을 읽을 수 없거나 이 앱의 지원되는 SDK 기록이 없습니다.";
+"Could not create and verify a backup. The system database was not written." = "백업을 만들고 검증할 수 없습니다. 시스템 데이터베이스에 기록하지 않았습니다.";

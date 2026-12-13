@@ -1,28 +1,12 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import "FDScanControl.h"
+#import "FDStoreParser.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
 extern NSString * _Nullable FDAppGroup;  // Resolved at launch from the signed entitlements.
 extern NSErrorDomain const FDErrorDomain;
-
-@interface FDAppRecord : NSObject
-@property (nonatomic, copy) NSString *bundleID;
-@property (nonatomic, copy) NSString *name;
-@property (nonatomic, copy) NSString *signer;
-@property (nonatomic, copy) NSString *containerUUID;
-@property (nonatomic, copy) NSString *bundleName;
-@property (nonatomic) NSUInteger sdkOffset;
-@property (nonatomic) NSInteger sdkMajor;
-@property (nonatomic) NSInteger sdkMinor;
-@property (nonatomic) NSInteger sdkPatch;
-/// Optional evidence from a directly readable installed bundle; no additional sandbox grants.
-@property (nonatomic, strong, nullable) NSNumber *buildSDK;
-@property (nonatomic, copy, nullable) NSString *appVersion;
-@property (nonatomic, copy, nullable) NSString *appBuild;
-@property (nonatomic, readonly) BOOL storeSigned;
-@end
 
 @interface FDEngine : NSObject
 @property (class, nonatomic, readonly) FDEngine *shared;
@@ -43,6 +27,11 @@ extern NSErrorDomain const FDErrorDomain;
 
 /// Read-only: copies the active store into Documents/Diagnostics with a layout report.
 - (nullable NSString *)exportDiagnostics:(NSError **)error;
+
+/// Read the selected app's SDK from a user-selected backup without writing the live cache.
+- (nullable NSArray<NSNumber *> *)backupSDKAtURL:(NSURL *)url
+                                      bundleID:(NSString *)bundleID
+                                         error:(NSError **)error NS_SWIFT_NAME(backupSDK(at:bundleID:));
 
 + (NSString *)deviceModel;
 @end

@@ -308,3 +308,10 @@
 "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "グラフ上で指をスライドするかポインタを合わせると、記録日を確認できます。件数と割合はその日の最後のスキャンに基づきます。";
 
 "%lld apps" = "%lld個のアプリ";
+
+"Read SDK from backup file" = "バックアップファイルから SDK を読み込む";
+"Reading backup…" = "バックアップを読み込み中…";
+"Selected backup" = "選択したバックアップ";
+"Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply." = "選択したアプリの SDK のみを読み込みます。ファイルが変更前のものか確認してください。キューへの追加、確認、適用を行うまで書き込みません。";
+"The selected backup could not be read or does not contain a supported SDK record for this app." = "選択したバックアップを読み込めないか、このアプリの対応する SDK レコードが含まれていません。";
+"Could not create and verify a backup. The system database was not written." = "バックアップを作成して検証できませんでした。システムデータベースには書き込んでいません。";
