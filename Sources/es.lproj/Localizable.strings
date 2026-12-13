@@ -308,3 +308,10 @@
 "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "Desliza el dedo o sitúa el puntero sobre el gráfico para consultar un día registrado. Las cantidades y porcentajes corresponden al último escaneo del día.";
 
 "%lld apps" = "%lld apps";
+
+"Read SDK from backup file" = "Leer SDK del archivo de copia";
+"Reading backup…" = "Leyendo la copia…";
+"Selected backup" = "Copia seleccionada";
+"Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply." = "Solo se lee el SDK de la app seleccionada. Confirma que el archivo sea anterior al cambio; no se escribe nada hasta ponerlo en cola, comprobarlo y aplicarlo.";
+"The selected backup could not be read or does not contain a supported SDK record for this app." = "No se pudo leer la copia seleccionada o no contiene un registro SDK compatible para esta app.";
+"Could not create and verify a backup. The system database was not written." = "No se pudo crear y verificar una copia. No se escribió en la base de datos del sistema.";

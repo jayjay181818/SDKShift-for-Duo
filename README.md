@@ -4,11 +4,17 @@
 
 Change app SDK tags and track SDK adoption over time, locally on your iPhone.
 
-This fork starts from [beinglida/SDKShift-for-Duo 1.0.2](https://github.com/beinglida/SDKShift-for-Duo/commit/b3d22e09bc6f5466af5c79712ff85e267ba11179). **2.0.0** adds statistics, background observations, a continuous adoption chart with finger scrubbing, and an app-by-app 27.1 threshold changelog. See the [complete changelog](CHANGELOG.md) and [upstream comparison](docs/UPSTREAM-CHANGES.md).
+This fork starts from [beinglida/SDKShift-for-Duo 1.0.2](https://github.com/beinglida/SDKShift-for-Duo/commit/b3d22e09bc6f5466af5c79712ff85e267ba11179). **2.1.0** adds verified backups and backup-file recovery, plus build-SDK chart defaults and changelog override filtering. Version 2.0 introduced statistics, background observations, interactive adoption charts and the app-by-app 27.1 changelog. See the [complete changelog](CHANGELOG.md) and [upstream comparison](docs/UPSTREAM-CHANGES.md).
 
 SDKShift changes the SDK metadata in LaunchServices; it does not recompile apps, add APIs, or prove display compatibility. System database access depends on the inherited `worse_query` exploit and the iOS version. Signing enables installation; it does not grant arbitrary system access.
 
-## What is new in 2.0
+## What is new in 2.1
+
+- **Verified backups:** live writes stop if a synced, byte-verified backup cannot be created. The first baseline is retained separately from five recent snapshots; older legacy files are preserved.
+- **Backup-file recovery:** read an app's SDK from a selected raw backup, confirm its pre-change source, then queue, check and apply through the normal writer. Whole databases are never replaced.
+- **Adoption filtering:** charts default to independent build SDKs. A saved toggle hides recorded SDKShift overrides from the current-tag changelog, count and CSV by default. Raw history stays intact.
+
+## Statistics introduced in 2.0
 
 - **Statistics:** counts and percentages by SDK, exact/minor grouping, and app lists for each bucket.
 - **Separate evidence:** current tags include overrides; build SDKs come from accessible executable headers. Missing evidence stays **Unknown**.
@@ -54,7 +60,7 @@ A higher SDK tag does not make an app compatible with newer APIs. A manual scan 
 - [Statistics, graph inspection and exports](docs/wiki/Statistics-and-exports.md)
 - [Background collection](docs/wiki/Background-collection.md)
 - [Privacy](docs/wiki/Privacy.md) · [security reporting](SECURITY.md)
-- [Development and checks](CONTRIBUTING.md) · [release notes](docs/RELEASE-2.0.0.md)
+- [Development and checks](CONTRIBUTING.md) · [release notes](docs/RELEASE-2.1.0.md)
 - [中文简介](README.zh-CN.md)
 
 ## Attribution and licensing

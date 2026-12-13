@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 @main
 struct SDKShiftApplication: App {
@@ -554,6 +555,10 @@ private struct SDKEditor: View {
     let purpose: SDKEditorPurpose
     @State private var input = ""
     @State private var verifiedBackup = false
+    @State private var selectingBackup = false
+    @State private var readingBackup = false
+    @State private var backupName: String?
+    @State private var importedSDK: ReleaseTag?
     private var isRecovery: Bool { purpose == .verifiedRecovery }
     private var target: ReleaseTag? { ReleaseTag.parse(input) }
     var body: some View {
@@ -567,6 +572,7 @@ private struct SDKEditor: View {
                 Section("Target SDK") {
                     TextField("SDK version", text: $input).keyboardType(.decimalPad)
                         .autocorrectionDisabled().textInputAutocapitalization(.never)
+                        .disabled(readingBackup)
                     if !isRecovery {
                         Button("Use \(workspace.defaultSDK.description)") { input = workspace.defaultSDK.description }
                     }
@@ -580,6 +586,12 @@ private struct SDKEditor: View {
                 }
                 if isRecovery {
                     Section("Verified external recovery") {
+                        Button("Read SDK from backup file", systemImage: "doc.badge.arrow.up") { selectingBackup = true }
+                            .disabled(readingBackup || workspace.busy)
+                        if readingBackup { ProgressView("Reading backup…") }
+                        if let backupName { LabeledContent("Selected backup", value: backupName) }
+                        Text("Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply.")
+                            .font(.footnote).foregroundStyle(.secondary)
                         Text("Enter the SDK version found in a backup from before another tool changed this app.")
                             .font(.footnote).foregroundStyle(.secondary)
                         Toggle("I verified this SDK version against a pre-change backup.", isOn: $verifiedBackup)
@@ -608,7 +620,7 @@ private struct SDKEditor: View {
                     } label: {
                         Text(LocalizedStringKey(isRecovery ? "Queue verified recovery" : "Queue change"))
                     }
-                    .disabled(workspace.busy || target == nil || target == app.version || (isRecovery && !verifiedBackup))
+                    .disabled(workspace.busy || readingBackup || target == nil || target == app.version || (isRecovery && !verifiedBackup))
                 }
             }
         }
@@ -619,6 +631,32 @@ private struct SDKEditor: View {
                 input = isRecovery ? "" : app.version.description
             }
             verifiedBackup = false
+        }
+        .onChange(of: input) { _, _ in
+            verifiedBackup = false
+            if ReleaseTag.parse(input) != importedSDK { backupName = nil; importedSDK = nil }
+        }
+        .fileImporter(isPresented: $selectingBackup, allowedContentTypes: [.data]) { result in
+            guard case let .success(url) = result else {
+                if case let .failure(error) = result {
+                    let cocoa = error as NSError
+                    if cocoa.domain != NSCocoaErrorDomain || cocoa.code != NSUserCancelledError {
+                        workspace.notice = ShiftLanguage.text("The selected backup could not be read or does not contain a supported SDK record for this app.")
+                    }
+                }
+                return
+            }
+            verifiedBackup = false; backupName = nil; importedSDK = nil
+            readingBackup = true
+            Task {
+                defer { readingBackup = false }
+                do {
+                    let sdk = try await CacheGateway.shared.recoverySDK(from: url, bundleID: app.id)
+                    input = sdk.description; importedSDK = sdk; backupName = url.lastPathComponent
+                } catch {
+                    workspace.notice = ShiftLanguage.text("The selected backup could not be read or does not contain a supported SDK record for this app.")
+                }
+            }
         }
     }
 }

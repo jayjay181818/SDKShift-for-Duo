@@ -316,3 +316,10 @@
 "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan." = "Slide your finger or hover over the chart to inspect a recorded day. Counts and percentages use that day’s last scan.";
 
 "%lld apps" = "%lld apps";
+
+"Read SDK from backup file" = "Read SDK from backup file";
+"Reading backup…" = "Reading backup…";
+"Selected backup" = "Selected backup";
+"Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply." = "Only the selected app's SDK is read. Confirm that the file predates its change; nothing is written until you queue, check and apply.";
+"The selected backup could not be read or does not contain a supported SDK record for this app." = "The selected backup could not be read or does not contain a supported SDK record for this app.";
+"Could not create and verify a backup. The system database was not written." = "Could not create and verify a backup. The system database was not written.";

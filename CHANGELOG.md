@@ -1,9 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.1.0 — 2026-12-13
+
+Build **8**. History and recovery preferences retain their existing formats.
 
 - Default Statistics to Build SDKs and use executable header evidence in the Apps overview. Current tags remain selectable.
 - Hide recorded SDKShift overrides by default in the Current tags changelog. The saved setting also controls the count and changelog CSV. Raw history is unchanged.
+- Require a synced, byte-verified pre-write backup before any live SDK write. Backup failures abort the operation. Recheck the named cache and its bytes after backup creation.
+- Retain the first verified baseline per cache with SHA-256 integrity metadata, plus five rolling snapshots after successful writes. Legacy backups and other caches remain untouched; failed operations never trigger pruning.
+- Read an app's SDK directly from a selected backup file in **Recover from backup**. Supported layouts, exact app identity, file type and size are validated. The user still confirms the pre-change source, queues the recovery, runs a dry run and explicitly applies it; no whole database replacement occurs.
+- Add deterministic storage-failure, write-gating, retention, parser and read-only recovery tests, with synthetic fixtures only.
 
 ## 2.0.1 — 2026-12-13
 

@@ -11,6 +11,12 @@ clang -Wall -Wextra -Werror Sources/BuildSDK.c Tests/BuildSDKChecks.c -o "$CHECK
 "$CHECK_DIR/build-sdk"
 clang -fobjc-arc -fblocks -Wall -Wextra -Werror Sources/FDScanControl.m Tests/ScanControlChecks.m -framework Foundation -o "$CHECK_DIR/scan-control"
 "$CHECK_DIR/scan-control"
+clang -fobjc-arc -fblocks -Wall -Wextra -Werror Sources/FDBackupStore.m Tests/BackupStoreChecks.m -ISources -framework Foundation -o "$CHECK_DIR/backups"
+"$CHECK_DIR/backups"
+clang -fobjc-arc -fblocks -Wall -Wextra -Werror Sources/FDBackupStore.m Sources/FDBackedUpWrite.m Tests/BackupTransactionChecks.m -ISources -framework Foundation -o "$CHECK_DIR/backup-transactions"
+"$CHECK_DIR/backup-transactions"
+clang -fobjc-arc -fblocks -Wall -Wextra -Werror Sources/FDStoreParser.m Sources/FDScanControl.m Tests/BackupReadChecks.m -ISources -framework Foundation -o "$CHECK_DIR/backup-read"
+"$CHECK_DIR/backup-read"
 python3 Tests/check_localizations.py
 python3 Tests/check_publication.py
 git diff --check

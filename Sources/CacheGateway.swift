@@ -36,6 +36,16 @@ actor CacheGateway {
         return try FDEngine.shared.applyVersions(payload, dryRun: preview)
     }
     func log() -> String { FDEngine.shared.lastLog }
+    func recoverySDK(from backup: URL, bundleID: String) throws -> ReleaseTag {
+        let values = try FDEngine.shared.backupSDK(at: backup, bundleID: bundleID)
+        guard values.count == 3 else {
+            throw NSError(domain: "SDKShift", code: 1, userInfo: [NSLocalizedDescriptionKey:
+                ShiftLanguage.text("The selected backup could not be read or does not contain a supported SDK record for this app.")])
+        }
+        let sdk = ReleaseTag(major: values[0].intValue, minor: values[1].intValue, patch: values[2].intValue)
+        guard sdk.isValid else { throw NSError(domain: "SDKShift", code: 1) }
+        return sdk
+    }
 }
 
 
