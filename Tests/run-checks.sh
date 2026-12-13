@@ -12,4 +12,5 @@ clang -Wall -Wextra -Werror Sources/BuildSDK.c Tests/BuildSDKChecks.c -o "$CHECK
 clang -fobjc-arc -fblocks -Wall -Wextra -Werror Sources/FDScanControl.m Tests/ScanControlChecks.m -framework Foundation -o "$CHECK_DIR/scan-control"
 "$CHECK_DIR/scan-control"
 python3 Tests/check_localizations.py
+python3 Tests/check_publication.py
 git diff --check

@@ -7,107 +7,105 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		535441545300000000000007 /* FDScanControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000019 /* FDScanControl.m */; };
-		535441545300000000000005 /* BackgroundSampling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000016 /* BackgroundSampling.swift */; };
-		535441545300000000000006 /* BackgroundRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000017 /* BackgroundRefresh.swift */; };
-		535441545300000000000001 /* SDKStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000011 /* SDKStatistics.swift */; };
-		535441545300000000000002 /* StatisticsInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000012 /* StatisticsInterface.swift */; };
-		535441545300000000000003 /* StatisticsDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000013 /* StatisticsDemo.swift */; };
-		535441545300000000000004 /* BuildSDK.c in Sources */ = {isa = PBXBuildFile; fileRef = 535441545300000000000014 /* BuildSDK.c */; };
-		168E90E5A631CD12558A657F /* ShiftInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88764FB6C11B99D99669581C /* ShiftInterface.swift */; };
-		35BBC77998DD33928594E25B /* FDEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 426C4BC382C343A78808D514 /* FDEngine.m */; };
-		3CC3F99E787629882F5BE620 /* ShiftWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC8322A147648BF364E1B0C /* ShiftWorkspace.swift */; };
-		5970F609D6BE520186DB39DE /* CacheGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83243A467A04B0BCC58F82F6 /* CacheGateway.swift */; };
-		A17C6211B26BADC98A939ABD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 412ADC920F01D7B7E0E3CC30 /* Assets.xcassets */; };
-		B59C2AAF36FCBBAD8B6A6806 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = D6AB775284A76A8B29D5B3F9 /* Localizable.strings */; };
-		D1F0C432267ACB5A0E756BF4 /* worse_query.m in Sources */ = {isa = PBXBuildFile; fileRef = 4F0B0EE5ADC7C778E7827D79 /* worse_query.m */; };
+		21671670AA76DF576E1B8380 /* StatisticsInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B1D0DFA3DD45B77C371A7A6 /* StatisticsInterface.swift */; };
+		355AE1389D7E2E8832C49859 /* CacheGateway.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B121264B620680C46AD11FC /* CacheGateway.swift */; };
+		46D4150C715F3BA34DD12A51 /* BackgroundRefresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE8DEC38A3800F7DDFA5E71D /* BackgroundRefresh.swift */; };
+		4762A91EDA878C4B0D19FB93 /* StatisticsDemo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BACE4C8A8D18AB53FB8D984E /* StatisticsDemo.swift */; };
+		54BE5F570A012A04E48052ED /* FDScanControl.m in Sources */ = {isa = PBXBuildFile; fileRef = 87B606DFF43C450CDB0DC524 /* FDScanControl.m */; };
+		60FFAA4C812305DB96546B4B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = E979F3E947990F6E41DF0510 /* Localizable.strings */; };
+		61153D57EFB4348DBD2B9C7F /* worse_query.m in Sources */ = {isa = PBXBuildFile; fileRef = A5700B1EE333CC6EE6D6E410 /* worse_query.m */; };
+		7521F77D329F8049616BE92C /* BackgroundSampling.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65ADA11B0379D48D3CFA5E45 /* BackgroundSampling.swift */; };
+		8FC3EC58B4E9E3CE09725360 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E879BC09F04420DBD71A4E96 /* Assets.xcassets */; };
+		AD26042B0032526CA88FCA4F /* ShiftInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 389F9EF013D15B54D2A123AF /* ShiftInterface.swift */; };
+		D11FA55DAB7B8BAF91A195F6 /* ShiftWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72646C6E383CBD1FC99FD63 /* ShiftWorkspace.swift */; };
+		D614027F146750A22E8F2CC2 /* FDEngine.m in Sources */ = {isa = PBXBuildFile; fileRef = 8A5BE3B0F8041C02982C1EAB /* FDEngine.m */; };
+		E63ED043824F9BFC7A3EEBB6 /* BuildSDK.c in Sources */ = {isa = PBXBuildFile; fileRef = A3523A510C33E86C5C340776 /* BuildSDK.c */; };
+		FEA7373856C2768A5CD4D988 /* SDKStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 563C8282AEC6C156525BC035 /* SDKStatistics.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		535441545300000000000019 /* FDScanControl.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDScanControl.m; sourceTree = "<group>"; };
-		535441545300000000000020 /* FDScanControl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDScanControl.h; sourceTree = "<group>"; };
-		535441545300000000000016 /* BackgroundSampling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSampling.swift; sourceTree = "<group>"; };
-		535441545300000000000017 /* BackgroundRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefresh.swift; sourceTree = "<group>"; };
-		535441545300000000000018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		535441545300000000000011 /* SDKStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKStatistics.swift; sourceTree = "<group>"; };
-		535441545300000000000012 /* StatisticsInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsInterface.swift; sourceTree = "<group>"; };
-		535441545300000000000013 /* StatisticsDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsDemo.swift; sourceTree = "<group>"; };
-		535441545300000000000014 /* BuildSDK.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BuildSDK.c; sourceTree = "<group>"; };
-		535441545300000000000015 /* BuildSDK.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildSDK.h; sourceTree = "<group>"; };
-		0F5D81BB9CD93E93E5342900 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
-		412ADC920F01D7B7E0E3CC30 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		426C4BC382C343A78808D514 /* FDEngine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDEngine.m; sourceTree = "<group>"; };
-		4F0B0EE5ADC7C778E7827D79 /* worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = worse_query.m; sourceTree = "<group>"; };
-		5BC8322A147648BF364E1B0C /* ShiftWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftWorkspace.swift; sourceTree = "<group>"; };
-		63F52E19E335233FADE9A503 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		6ED7E346C39F45D20E10AA83 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
-		7EDDA8D8C4E0DF9184582E1C /* worse_query.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = worse_query.h; sourceTree = "<group>"; };
-		83243A467A04B0BCC58F82F6 /* CacheGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheGateway.swift; sourceTree = "<group>"; };
-		8678CF4A3B892F3BA09E12CF /* Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
-		88764FB6C11B99D99669581C /* ShiftInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftInterface.swift; sourceTree = "<group>"; };
-		9CD8BF0B07459F9965FDF04C /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
-		ABCD11223344556677889900 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
-		B2632DB72B078BB9CCF0D1CB /* SDKShift.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SDKShift.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		C10CE91FB7DF18427B9E5955 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
-		CF097B9B2E595F4ACB552C0A /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
-		E485C768330432C5C6228558 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
-		F108853E19983EC463B01B22 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
-		F8516B5C08A2430CFAC60D70 /* FDEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDEngine.h; sourceTree = "<group>"; };
+		048834DA4F199A503462C728 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		21EC038A8965442DCC2E080A /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		2C03197A1CB3E4091C12CAA5 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		389F9EF013D15B54D2A123AF /* ShiftInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftInterface.swift; sourceTree = "<group>"; };
+		479D14D51D7DFBF3B7BE4060 /* BuildSDK.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildSDK.h; sourceTree = "<group>"; };
+		563C8282AEC6C156525BC035 /* SDKStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SDKStatistics.swift; sourceTree = "<group>"; };
+		61E87D58EFD606D4D26A0EFE /* SDKShift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SDKShift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		65ADA11B0379D48D3CFA5E45 /* BackgroundSampling.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSampling.swift; sourceTree = "<group>"; };
+		7B1D0DFA3DD45B77C371A7A6 /* StatisticsInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsInterface.swift; sourceTree = "<group>"; };
+		7C5449AA4D7894C9FCFD8DF0 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		8540794CE0BB783628177038 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		876FF6481C813E0AB8C16CE5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		87B606DFF43C450CDB0DC524 /* FDScanControl.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDScanControl.m; sourceTree = "<group>"; };
+		897DAC856CED711D9A335423 /* FDEngine.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDEngine.h; sourceTree = "<group>"; };
+		8A5BE3B0F8041C02982C1EAB /* FDEngine.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FDEngine.m; sourceTree = "<group>"; };
+		917AA95840F913960A6F38D2 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		928A58D385FC87260B8A6196 /* worse_query.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = worse_query.h; sourceTree = "<group>"; };
+		9B121264B620680C46AD11FC /* CacheGateway.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CacheGateway.swift; sourceTree = "<group>"; };
+		A3523A510C33E86C5C340776 /* BuildSDK.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = BuildSDK.c; sourceTree = "<group>"; };
+		A5700B1EE333CC6EE6D6E410 /* worse_query.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = worse_query.m; sourceTree = "<group>"; };
+		AE5A18FAC3DE0426B947C6BF /* Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
+		AE8DEC38A3800F7DDFA5E71D /* BackgroundRefresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundRefresh.swift; sourceTree = "<group>"; };
+		B226416799DB6AECB537AB32 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B381DD9B37FA2A32CC6A3A99 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		BACE4C8A8D18AB53FB8D984E /* StatisticsDemo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatisticsDemo.swift; sourceTree = "<group>"; };
+		DF41F58C956AE185CF8AD9DA /* FDScanControl.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FDScanControl.h; sourceTree = "<group>"; };
+		E879BC09F04420DBD71A4E96 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F72646C6E383CBD1FC99FD63 /* ShiftWorkspace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftWorkspace.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		9D6308BFE3AD64AF9439714F = {
+		641BBA8293BF58BD0E29268F /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				C42B2532DBECF7DA9FBAA4DF /* Sources */,
-				E8A2B7196E6F8861AAFE0C0D /* Products */,
-			);
-			sourceTree = "<group>";
-		};
-		C42B2532DBECF7DA9FBAA4DF /* Sources */ = {
-			isa = PBXGroup;
-			children = (
-				535441545300000000000019 /* FDScanControl.m */,
-				535441545300000000000020 /* FDScanControl.h */,
-				535441545300000000000016 /* BackgroundSampling.swift */,
-				535441545300000000000017 /* BackgroundRefresh.swift */,
-				535441545300000000000018 /* Info.plist */,
-				535441545300000000000011 /* SDKStatistics.swift */,
-				535441545300000000000012 /* StatisticsInterface.swift */,
-				535441545300000000000013 /* StatisticsDemo.swift */,
-				535441545300000000000014 /* BuildSDK.c */,
-				535441545300000000000015 /* BuildSDK.h */,
-				88764FB6C11B99D99669581C /* ShiftInterface.swift */,
-				412ADC920F01D7B7E0E3CC30 /* Assets.xcassets */,
-				8678CF4A3B892F3BA09E12CF /* Bridge.h */,
-				F8516B5C08A2430CFAC60D70 /* FDEngine.h */,
-				426C4BC382C343A78808D514 /* FDEngine.m */,
-				83243A467A04B0BCC58F82F6 /* CacheGateway.swift */,
-				5BC8322A147648BF364E1B0C /* ShiftWorkspace.swift */,
-				7EDDA8D8C4E0DF9184582E1C /* worse_query.h */,
-				4F0B0EE5ADC7C778E7827D79 /* worse_query.m */,
-				D6AB775284A76A8B29D5B3F9 /* Localizable.strings */,
+				E879BC09F04420DBD71A4E96 /* Assets.xcassets */,
+				AE8DEC38A3800F7DDFA5E71D /* BackgroundRefresh.swift */,
+				65ADA11B0379D48D3CFA5E45 /* BackgroundSampling.swift */,
+				AE5A18FAC3DE0426B947C6BF /* Bridge.h */,
+				A3523A510C33E86C5C340776 /* BuildSDK.c */,
+				479D14D51D7DFBF3B7BE4060 /* BuildSDK.h */,
+				9B121264B620680C46AD11FC /* CacheGateway.swift */,
+				897DAC856CED711D9A335423 /* FDEngine.h */,
+				8A5BE3B0F8041C02982C1EAB /* FDEngine.m */,
+				DF41F58C956AE185CF8AD9DA /* FDScanControl.h */,
+				87B606DFF43C450CDB0DC524 /* FDScanControl.m */,
+				563C8282AEC6C156525BC035 /* SDKStatistics.swift */,
+				389F9EF013D15B54D2A123AF /* ShiftInterface.swift */,
+				F72646C6E383CBD1FC99FD63 /* ShiftWorkspace.swift */,
+				BACE4C8A8D18AB53FB8D984E /* StatisticsDemo.swift */,
+				7B1D0DFA3DD45B77C371A7A6 /* StatisticsInterface.swift */,
+				928A58D385FC87260B8A6196 /* worse_query.h */,
+				A5700B1EE333CC6EE6D6E410 /* worse_query.m */,
+				E979F3E947990F6E41DF0510 /* Localizable.strings */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
 		};
-		E8A2B7196E6F8861AAFE0C0D /* Products */ = {
+		96C9EB21E531F83BC35ADF20 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				B2632DB72B078BB9CCF0D1CB /* SDKShift.app */,
+				61E87D58EFD606D4D26A0EFE /* SDKShift.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A9DB1FA7E47D6BC7EB3461B2 = {
+			isa = PBXGroup;
+			children = (
+				641BBA8293BF58BD0E29268F /* Sources */,
+				96C9EB21E531F83BC35ADF20 /* Products */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		B9FAF533328F44BFCE146131 /* SDKShift */ = {
+		360491FF28189C58528363F0 /* SDKShift */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = BA586E8C14BCB95F0EAEE9F1 /* Build configuration list for PBXNativeTarget "SDKShift" */;
+			buildConfigurationList = A2115133C8207EA706179FCA /* Build configuration list for PBXNativeTarget "SDKShift" */;
 			buildPhases = (
-				BBE206ABD3EE40507BB10C1F /* Sources */,
-				015863077C69F146D79DAB97 /* Resources */,
+				49AB843BA433DCA2D94E1250 /* Sources */,
+				87448DB95FBA7BF96AA4B8E3 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -117,19 +115,20 @@
 			packageProductDependencies = (
 			);
 			productName = SDKShift;
-			productReference = B2632DB72B078BB9CCF0D1CB /* SDKShift.app */;
+			productReference = 61E87D58EFD606D4D26A0EFE /* SDKShift.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		A8073139D796EF7AAAC52C9B /* Project object */ = {
+		399E8584498AFA2CE8791EEF /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					B9FAF533328F44BFCE146131 = {
+					360491FF28189C58528363F0 = {
+						DevelopmentTeam = "";
 						ProvisioningStyle = Automatic;
 						SystemCapabilities = {
 							com.apple.ApplicationGroups.iOS = {
@@ -139,80 +138,80 @@
 					};
 				};
 			};
-			buildConfigurationList = 2F5928C0760F9B989F7D03DF /* Build configuration list for PBXProject "SDKShift" */;
+			buildConfigurationList = 11B73E7E25B0EE0AFE0F5CB0 /* Build configuration list for PBXProject "SDKShift" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				de,
-				fr,
-				es,
-				ko,
-				ja,
-				"zh-Hant",
-				"zh-Hans",
 				Base,
+				de,
 				en,
+				es,
+				fr,
+				ja,
+				ko,
 				vi,
+				"zh-Hans",
+				"zh-Hant",
 			);
-			mainGroup = 9D6308BFE3AD64AF9439714F;
+			mainGroup = A9DB1FA7E47D6BC7EB3461B2;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = E8A2B7196E6F8861AAFE0C0D /* Products */;
+			productRefGroup = 96C9EB21E531F83BC35ADF20 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				B9FAF533328F44BFCE146131 /* SDKShift */,
+				360491FF28189C58528363F0 /* SDKShift */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		015863077C69F146D79DAB97 /* Resources */ = {
+		87448DB95FBA7BF96AA4B8E3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A17C6211B26BADC98A939ABD /* Assets.xcassets in Resources */,
-				B59C2AAF36FCBBAD8B6A6806 /* Localizable.strings in Resources */,
+				8FC3EC58B4E9E3CE09725360 /* Assets.xcassets in Resources */,
+				60FFAA4C812305DB96546B4B /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		BBE206ABD3EE40507BB10C1F /* Sources */ = {
+		49AB843BA433DCA2D94E1250 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				535441545300000000000007 /* FDScanControl.m in Sources */,
-				535441545300000000000005 /* BackgroundSampling.swift in Sources */,
-				535441545300000000000006 /* BackgroundRefresh.swift in Sources */,
-				535441545300000000000001 /* SDKStatistics.swift in Sources */,
-				535441545300000000000002 /* StatisticsInterface.swift in Sources */,
-				535441545300000000000003 /* StatisticsDemo.swift in Sources */,
-				535441545300000000000004 /* BuildSDK.c in Sources */,
-				168E90E5A631CD12558A657F /* ShiftInterface.swift in Sources */,
-				35BBC77998DD33928594E25B /* FDEngine.m in Sources */,
-				5970F609D6BE520186DB39DE /* CacheGateway.swift in Sources */,
-				3CC3F99E787629882F5BE620 /* ShiftWorkspace.swift in Sources */,
-				D1F0C432267ACB5A0E756BF4 /* worse_query.m in Sources */,
+				46D4150C715F3BA34DD12A51 /* BackgroundRefresh.swift in Sources */,
+				7521F77D329F8049616BE92C /* BackgroundSampling.swift in Sources */,
+				E63ED043824F9BFC7A3EEBB6 /* BuildSDK.c in Sources */,
+				355AE1389D7E2E8832C49859 /* CacheGateway.swift in Sources */,
+				D614027F146750A22E8F2CC2 /* FDEngine.m in Sources */,
+				54BE5F570A012A04E48052ED /* FDScanControl.m in Sources */,
+				FEA7373856C2768A5CD4D988 /* SDKStatistics.swift in Sources */,
+				AD26042B0032526CA88FCA4F /* ShiftInterface.swift in Sources */,
+				D11FA55DAB7B8BAF91A195F6 /* ShiftWorkspace.swift in Sources */,
+				4762A91EDA878C4B0D19FB93 /* StatisticsDemo.swift in Sources */,
+				21671670AA76DF576E1B8380 /* StatisticsInterface.swift in Sources */,
+				61153D57EFB4348DBD2B9C7F /* worse_query.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		D6AB775284A76A8B29D5B3F9 /* Localizable.strings */ = {
+		E979F3E947990F6E41DF0510 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
 			children = (
-				6ED7E346C39F45D20E10AA83 /* en */,
-				ABCD11223344556677889900 /* zh-Hans */,
-				0F5D81BB9CD93E93E5342900 /* de */,
-				C10CE91FB7DF18427B9E5955 /* fr */,
-				E485C768330432C5C6228558 /* es */,
-				9CD8BF0B07459F9965FDF04C /* ko */,
-				CF097B9B2E595F4ACB552C0A /* ja */,
-				63F52E19E335233FADE9A503 /* zh-Hant */,
-				F108853E19983EC463B01B22 /* vi */,
+				21EC038A8965442DCC2E080A /* de */,
+				2C03197A1CB3E4091C12CAA5 /* en */,
+				B226416799DB6AECB537AB32 /* es */,
+				917AA95840F913960A6F38D2 /* fr */,
+				876FF6481C813E0AB8C16CE5 /* ja */,
+				8540794CE0BB783628177038 /* ko */,
+				B381DD9B37FA2A32CC6A3A99 /* vi */,
+				048834DA4F199A503462C728 /* zh-Hans */,
+				7C5449AA4D7894C9FCFD8DF0 /* zh-Hant */,
 			);
 			name = Localizable.strings;
 			sourceTree = "<group>";
@@ -220,7 +219,75 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		0725A8920DD98979157877F3 /* Debug */ = {
+		16E900D67EBBD16077A1EC97 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = SDKShift.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = en;
+				INFOPLIST_KEY_CFBundleDisplayName = SDKShift;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MARKETING_VERSION = 2.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/Bridge.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		721D0FC424E83D33B5F9FE78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_ENTITLEMENTS = SDKShift.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Sources/Info.plist;
+				INFOPLIST_KEY_CFBundleDevelopmentRegion = en;
+				INFOPLIST_KEY_CFBundleDisplayName = SDKShift;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
+				MARKETING_VERSION = 2.0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Sources/Bridge.h;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AB4B2A6A53F2E93573E4534D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -283,75 +350,7 @@
 			};
 			name = Debug;
 		};
-		27A504CAB91402EC68EAD78D /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_ENTITLEMENTS = SDKShift.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Sources/Info.plist;
-				INFOPLIST_KEY_CFBundleDevelopmentRegion = en;
-				INFOPLIST_KEY_CFBundleDisplayName = SDKShift;
-				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIFileSharingEnabled = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
-				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift;
-				REGISTER_APP_GROUPS = YES;
-				SDKROOT = iphoneos;
-				SWIFT_OBJC_BRIDGING_HEADER = Sources/Bridge.h;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Release;
-		};
-		3B91373A3C7CCA4598F409F5 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CODE_SIGN_ENTITLEMENTS = SDKShift.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = "";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Sources/Info.plist;
-				INFOPLIST_KEY_CFBundleDevelopmentRegion = en;
-				INFOPLIST_KEY_CFBundleDisplayName = SDKShift;
-				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIFileSharingEnabled = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				LOCALIZATION_PREFERS_STRING_CATALOGS = NO;
-				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.sdkshift;
-				REGISTER_APP_GROUPS = YES;
-				SDKROOT = iphoneos;
-				SWIFT_OBJC_BRIDGING_HEADER = Sources/Bridge.h;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
-			};
-			name = Debug;
-		};
-		F317AA7C3F4F9229237758C3 /* Release */ = {
+		B04ABA029797B90B907BFC64 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -410,25 +409,25 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		2F5928C0760F9B989F7D03DF /* Build configuration list for PBXProject "SDKShift" */ = {
+		11B73E7E25B0EE0AFE0F5CB0 /* Build configuration list for PBXProject "SDKShift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				0725A8920DD98979157877F3 /* Debug */,
-				F317AA7C3F4F9229237758C3 /* Release */,
+				AB4B2A6A53F2E93573E4534D /* Debug */,
+				B04ABA029797B90B907BFC64 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
-		BA586E8C14BCB95F0EAEE9F1 /* Build configuration list for PBXNativeTarget "SDKShift" */ = {
+		A2115133C8207EA706179FCA /* Build configuration list for PBXNativeTarget "SDKShift" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				3B91373A3C7CCA4598F409F5 /* Debug */,
-				27A504CAB91402EC68EAD78D /* Release */,
+				16E900D67EBBD16077A1EC97 /* Debug */,
+				721D0FC424E83D33B5F9FE78 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 	};
-	rootObject = A8073139D796EF7AAAC52C9B /* Project object */;
+	rootObject = 399E8584498AFA2CE8791EEF /* Project object */;
 }
